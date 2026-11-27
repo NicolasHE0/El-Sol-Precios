@@ -8,38 +8,69 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#12233f;--bg:#eef1f5;--card:#fff;--bd:#d5dbe4;--ac:#1b4b8f;--tag:#ffd23f;--mu:#5b6677;--wr:#b42318}
+:root{--ink:#0f1b2d;--hd:#0f1b2d;--bg:#f3f5f9;--card:#fff;--bd:#e0e5ee;--ac:#1f4fd8;--acx:#1a41b3;--act:#fff;--tag:#ffd23f;--mu:#5d6b80;--wr:#b42318;--sh:0 1px 2px rgba(15,27,45,.06),0 4px 14px rgba(15,27,45,.05)}
+@media(prefers-color-scheme:dark){:root{--ink:#e8edf5;--hd:#0a0f17;--bg:#0d131c;--card:#151d2a;--bd:#263143;--ac:#6b97ff;--acx:#86abff;--act:#0b1220;--mu:#93a1b6;--wr:#ff8a7a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
-h2{font:700 20px 'Barlow Condensed',sans-serif;margin:0 0 10px;letter-spacing:.2px}
-header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
-header img{max-height:38px;max-width:90px;background:#fff;border-radius:6px;padding:2px}
-#bn{font:700 24px 'Barlow Condensed',sans-serif;flex:1}
-header span{font-size:13px;opacity:.8}
-main{max-width:1040px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--bd);border-radius:6px;padding:7px 9px;min-width:0}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-button{font:inherit;font-weight:500;border:1px solid var(--bd);background:#fff;color:var(--ink);border-radius:6px;padding:7px 14px;cursor:pointer}
-button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h2{font:700 18px 'Barlow Condensed',sans-serif;margin:0 0 12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+header{position:sticky;top:0;z-index:10;background:var(--hd);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header img{max-height:40px;max-width:96px;background:#fff;border-radius:8px;padding:3px}
+#bn{font:700 25px 'Barlow Condensed',sans-serif;flex:1;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#who{font-size:13px;opacity:.75}
+header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+header button:hover{background:rgba(255,255,255,.22)}
+main{max-width:1080px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;min-width:0;min-height:40px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+button{font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 16px;min-height:40px;cursor:pointer;transition:background .15s}
+button:hover{background:var(--bg)}
+button.p{background:var(--ac);color:var(--act);border-color:var(--ac)}
+button.p:hover{background:var(--acx)}
 button.d{color:var(--wr)}
 .mu{color:var(--mu);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.stat span{display:block;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.stat b{font:700 28px/1.2 'Barlow Condensed',sans-serif}
+.tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mu);padding:10px 16px;white-space:nowrap}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:680px}
-th,td{padding:4px;border-bottom:1px solid var(--bd);text-align:left}
-th{font-size:13px;color:var(--mu);font-weight:600}
-td input{width:100%}td input.n{width:90px;text-align:right}
-td input.pv{background:var(--tag);border-color:#e5b800;font:700 18px 'Barlow Condensed',sans-serif;width:100px;text-align:right}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#msg{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#fff3cd;border:1px solid #e5b800}
-#msg.err{background:#fde8e6;border-color:var(--wr);color:var(--wr)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+th{font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+tbody tr:hover{background:var(--bg)}
+td input{width:100%;border-color:transparent;background:transparent}
+td input:hover{border-color:var(--bd)}
+td input:focus{background:var(--card)}
+td input.n{width:96px;text-align:right}
+td input.pv{background:var(--tag);border-color:#e5b800;color:#2b2200;font:700 19px 'Barlow Condensed',sans-serif;width:110px;text-align:right}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;max-width:92vw;padding:11px 18px;border-radius:10px;background:var(--hd);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);margin:0;border:0}
+#msg.err{background:#b42318;color:#fff}
 .hide{display:none!important}
-#login{max-width:360px;margin:8vh auto;text-align:center}
+#login{max-width:380px;margin:12vh auto;text-align:center;padding:28px 24px}
 #login img{max-height:90px;max-width:200px;margin-bottom:8px}
-#login input{width:100%;margin-bottom:8px}
-#login h2{font-size:28px}
+#login input{width:100%;margin-bottom:10px}
+#login h2{font-size:30px;color:var(--ink);text-transform:none;letter-spacing:0}
+@media(max-width:720px){
+ .stats{grid-template-columns:1fr 1fr}
+ #who{display:none}
+ table,tbody,tr,td{display:block;min-width:0;width:100%}
+ thead{display:none}
+ tr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+ tbody tr:hover{background:var(--card)}
+ td{border:0;padding:0}
+ td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+ td.c-s::before,td.c-x::before{display:none}
+ td.c-n,td.c-b{grid-column:1/-1}
+ td.c-n{padding-right:34px}
+ td.c-s{position:absolute;top:12px;right:12px;width:auto}
+ td.c-x{display:flex;align-items:flex-end;justify-content:flex-end}
+ td input,td input.n,td input.pv{width:100%;border-color:var(--bd)}
+ td input.pv{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -60,6 +91,7 @@ td input.pv{background:var(--tag);border-color:#e5b800;font:700 18px 'Barlow Con
  <div class="tabs"><button data-t="prod" class="on">Productos</button><button data-t="var">Variaciones</button><button data-t="exp">Exportar</button><button data-t="cfg">Ajustes</button></div>
 
  <section id="t-prod">
+  <div class="stats" id="stats"></div>
   <div class="card"><h2>Nuevo producto</h2>
    <div class="row">
     <input id="nn" placeholder="Nombre" style="flex:2 1 170px">
@@ -71,7 +103,7 @@ td input.pv{background:var(--tag);border-color:#e5b800;font:700 18px 'Barlow Con
    </div>
    <p class="mu" style="margin:8px 0 0">Completá el recargo o el precio de venta: el otro se calcula solo.</p></div>
   <div class="card">
-   <div class="row" style="margin-bottom:8px"><input id="q" placeholder="Buscar por nombre o código…" style="flex:1 1 220px"><button id="sq" aria-label="Escanear con la cámara" title="Escanear con la cámara">📷</button></div>
+   <div class="row" style="margin-bottom:8px"><input id="q" placeholder="Buscar por nombre o código…" style="flex:1 1 220px"><button id="sq" aria-label="Escanear con la cámara" title="Escanear con la cámara">📷</button><select id="so" aria-label="Ordenar"><option value="name">A–Z</option><option value="recent">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option></select></div>
    <div class="tw"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Seleccionar todos"></th><th>Nombre</th><th>Cód. barras</th><th>Costo</th><th>Recargo %</th><th>Precio venta</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
    <p class="mu" id="cnt"></p></div>
  </section>
@@ -138,7 +170,7 @@ let R=1,G=0,B={},P=[],H=[],sel=new Set(),subs=[];
 const rd=x=>R>1?Math.round(x/R)*R:Math.round(x);
 const pr=(c,m)=>rd((c||0)*(1+(m??G)/100));
 const mk=(c,p)=>c>0?Math.round((p/c-1)*10000)/100:null;
-const msg=(t,err)=>{const m=$('msg');m.textContent=t;m.className=t?(err?'err':''):'hide'};
+let mt;const msg=(t,err)=>{const m=$('msg');clearTimeout(mt);m.textContent=t;m.className=t?(err?'err':''):'hide';if(t)mt=setTimeout(()=>m.className='hide',err?7000:3500)};
 const fail=(e)=>msg('No se pudo guardar: '+(e.code||e.message),true);
 
 // ---- Marca (lectura pública para que se vea en el login)
@@ -166,11 +198,16 @@ onAuthStateChanged(auth,u=>{
 });
 
 // ---- Productos
+function stats(){
+ const w=P.filter(p=>p.cost>0&&p.price>0),av=w.length?w.reduce((a,p)=>a+(p.price/p.cost-1)*100,0)/w.length:0,nb=P.filter(p=>!p.barcode).length,lu=P.reduce((m,p)=>Math.max(m,p.updatedAt||0),0);
+ $('stats').innerHTML=[['Productos',P.length],['Recargo promedio',av.toFixed(1)+' %'],['Sin código de barras',nb],['Última actualización',lu?new Date(lu).toLocaleDateString('es-AR'):'—']].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+}
 function render(){
  const q=$('q').value.toLowerCase(),f=P.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.barcode||'').includes(q));
- const tb=$('tb');tb.innerHTML='';
+ const so=$('so').value;if(so==='recent')f.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));else if(so==='pa')f.sort((a,b)=>(a.price||0)-(b.price||0));else if(so==='pd')f.sort((a,b)=>(b.price||0)-(a.price||0));
+ stats();const tb=$('tb');tb.innerHTML='';
  f.forEach(p=>{const tr=document.createElement('tr');tr.dataset.id=p.id;
-  tr.innerHTML='<td><input type="checkbox" class="s"></td><td><input data-f="name"></td><td><input data-f="barcode" inputmode="numeric"></td><td><input class="n" data-f="cost" type="number" step="any"></td><td><input class="n" data-f="markup" type="number" step="any" placeholder="global"></td><td><input class="pv" data-f="price" type="number" step="any"></td><td><button class="d x" aria-label="Borrar">✕</button></td>';
+  tr.innerHTML='<td class="c-s"><input type="checkbox" class="s" aria-label="Seleccionar"></td><td class="c-n" data-l="Nombre"><input data-f="name"></td><td class="c-b" data-l="Cód. barras"><input data-f="barcode" inputmode="numeric"></td><td class="c-c" data-l="Costo $"><input class="n" data-f="cost" type="number" step="any" inputmode="decimal"></td><td class="c-m" data-l="Recargo %"><input class="n" data-f="markup" type="number" step="any" inputmode="decimal" placeholder="global"></td><td class="c-p" data-l="Precio venta $"><input class="pv" data-f="price" type="number" step="any" inputmode="decimal"></td><td class="c-x"><button class="d x" aria-label="Borrar">✕</button></td>';
   ['name','barcode','cost','markup','price'].forEach(k=>tr.querySelector('[data-f='+k+']').value=p[k]??'');
   tr.querySelector('.s').checked=sel.has(p.id);tb.appendChild(tr)});
  $('cnt').textContent=f.length?f.length+' de '+P.length+' productos':'Todavía no hay productos. Cargá el primero arriba.';$('vn').textContent=sel.size;
@@ -197,7 +234,8 @@ $('tb').addEventListener('click',async e=>{
  if(!confirm('¿Borrar "'+p.name+'"?'))return;sel.delete(id);try{await deleteDoc(doc(db,'products',id))}catch(er){fail(er)}
 });
 $('all').onchange=e=>{const q=$('q').value.toLowerCase();P.filter(p=>!q||p.name.toLowerCase().includes(q)).forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));render()};
-$('q').oninput=render;
+$('q').oninput=render;$('so').onchange=render;
+['nn','nc','nm','np'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()}));
 
 // ---- Escáner de códigos de barras
 // Lectores USB/Bluetooth (modo teclado): escriben el código y envían Enter en el campo que esté activo.
@@ -284,7 +322,7 @@ $('xpdf').onclick=()=>{
  const head=()=>{const w=logoPdf(d,14,8,30,14);d.setFont('helvetica','bold');d.setFontSize(14);d.text((B.name||'Lista de precios'),14+(w?w+4:0),15);
   d.setFontSize(9);d.setFont('helvetica','normal');d.text('Lista de precios — '+new Date().toLocaleDateString('es-AR'),14+(w?w+4:0),20);
   y=30;d.setFont('helvetica','bold');d.setFontSize(10);d.text('Producto',14,y);d.text('Cód. barras',120,y);d.text('Precio',196,y,{align:'right'});y+=2;d.line(14,y,196,y);y+=6;d.setFont('helvetica','normal')};
- head();l.forEach(p=>{if(y>282){d.addPage();head()}d.text(d.splitTextToSize(p.name,100)[0],14,y);d.text(p.barcode||'',120,y);d.text(money(p.price),196,y,{align:'right'});y+=7});
+ head();l.forEach((p,i)=>{if(y>282){d.addPage();head()}if(i%2){d.setFillColor(243,245,249);d.rect(14,y-5,182,7,'F')}d.text(d.splitTextToSize(p.name,100)[0],14,y);d.text(p.barcode||'',120,y);d.text(money(p.price),196,y,{align:'right'});y+=7});
  dlf('lista-precios-'+stamp()+'.pdf',d.output('blob'));
 };
 $('xxls').onclick=()=>{
@@ -300,7 +338,7 @@ $('xtag').onclick=()=>{
   const x=M+(k%C)*w,y=M+Math.floor(k/C)*h;d.setDrawColor(120);d.setLineDashPattern([1.5,1.5],0);d.rect(x,y,w,h);
   logoPdf(d,x+3,y+3,18,7);
   d.setFont('helvetica','bold');d.setFontSize(11);d.text(d.splitTextToSize(p.name,w-8).slice(0,2),x+w/2,y+16,{align:'center'});
-  d.setFontSize(26);d.text(money(p.price).replace('$ ','$'),x+w/2,y+h/2+11,{align:'center'});
+  d.setFillColor(255,210,63);d.rect(x+.3,y+h/2,w-.6,16,'F');d.setFontSize(26);d.text(money(p.price).replace('$ ','$'),x+w/2,y+h/2+11,{align:'center'});
   d.setFont('helvetica','normal');d.setFontSize(8);if(p.barcode)d.text(p.barcode,x+w/2,y+h-3,{align:'center'})});
  dlf('cartelitos-'+stamp()+'.pdf',d.output('blob'));
 };
