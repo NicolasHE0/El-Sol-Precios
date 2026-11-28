@@ -7,9 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--ink:#0f1b2d;--hd:#0f1b2d;--bg:#f3f5f9;--card:#fff;--bd:#e0e5ee;--ac:#1f4fd8;--acx:#1a41b3;--act:#fff;--tag:#ffd23f;--mu:#5d6b80;--wr:#b42318;--sh:0 1px 2px rgba(15,27,45,.06),0 4px 14px rgba(15,27,45,.05)}
-@media(prefers-color-scheme:dark){:root{--ink:#e8edf5;--hd:#0a0f17;--bg:#0d131c;--card:#151d2a;--bd:#263143;--ac:#6b97ff;--acx:#86abff;--act:#0b1220;--mu:#93a1b6;--wr:#ff8a7a}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8edf5;--hd:#0a0f17;--bg:#0d131c;--card:#151d2a;--bd:#263143;--ac:#6b97ff;--acx:#86abff;--act:#0b1220;--mu:#93a1b6;--wr:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e8edf5;--hd:#0a0f17;--bg:#0d131c;--card:#151d2a;--bd:#263143;--ac:#6b97ff;--acx:#86abff;--act:#0b1220;--mu:#93a1b6;--wr:#ff8a7a;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h2{font:700 18px 'Barlow Condensed',sans-serif;margin:0 0 12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
@@ -54,7 +56,17 @@ td input.pv{background:var(--tag);border-color:#e5b800;color:#2b2200;font:700 19
 #login img{max-height:90px;max-width:200px;margin-bottom:8px}
 #login input{width:100%;margin-bottom:10px}
 #login h2{font-size:30px;color:var(--ink);text-transform:none;letter-spacing:0}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dg .card{margin:0}
+.li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.li:last-child{border:0}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0}
+.bar span{width:62px;font-size:13px;color:var(--mu)}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--ac);min-width:2px}
+.al{padding:8px 10px;border-radius:8px;background:rgba(180,35,24,.1);color:var(--wr);margin-bottom:6px;font-weight:500}
+.ok{color:var(--mu)}
 @media(max-width:720px){
+ .dg{grid-template-columns:1fr}
  .stats{grid-template-columns:1fr 1fr}
  #who{display:none}
  table,tbody,tr,td{display:block;min-width:0;width:100%}
@@ -85,13 +97,13 @@ td input.pv{background:var(--tag);border-color:#e5b800;color:#2b2200;font:700 19
 </div>
 
 <div id="app" class="hide">
-<header><img id="hl" class="hide" alt="Logo"><div id="bn">Precios</div><span id="who"></span><button id="out">Salir</button></header>
+<header><img id="hl" class="hide" alt="Logo"><div id="bn">Precios</div><span id="who"></span><button id="th" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">🌙</button><button id="out">Salir</button></header>
 <main>
  <div id="msg" class="hide"></div>
- <div class="tabs"><button data-t="prod" class="on">Productos</button><button data-t="var">Variaciones</button><button data-t="exp">Exportar</button><button data-t="cfg">Ajustes</button></div>
+ <div class="tabs"><button data-t="home" class="on">Inicio</button><button data-t="prod">Productos</button><button data-t="var">Variaciones</button><button data-t="exp">Exportar</button><button data-t="cfg">Ajustes</button></div>
 
- <section id="t-prod">
-  <div class="stats" id="stats"></div>
+ <section id="t-home"><div class="stats" id="stats"></div><div class="dg" id="dp"></div></section>
+ <section id="t-prod" class="hide">
   <div class="card"><h2>Nuevo producto</h2>
    <div class="row">
     <input id="nn" placeholder="Nombre" style="flex:2 1 170px">
@@ -187,6 +199,10 @@ $('go').onclick=async()=>{$('le').textContent='';try{await signInWithEmailAndPas
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 $('reset').onclick=async()=>{const em=$('em').value.trim();if(!em){$('le').textContent='Escribí tu email primero.';return}try{await sendPasswordResetEmail(auth,em);$('le').textContent='Te enviamos un email para cambiar la contraseña.'}catch(e){$('le').textContent=errs[e.code]||'No se pudo enviar el email.'}};
 $('out').onclick=()=>signOut(auth);
+const curTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const icon=()=>{$('th').textContent=curTheme()==='dark'?'☀️':'🌙'};
+$('th').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}icon()};
+icon();
 onAuthStateChanged(auth,u=>{
  subs.forEach(f=>f());subs=[];
  $('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
@@ -199,8 +215,23 @@ onAuthStateChanged(auth,u=>{
 
 // ---- Productos
 function stats(){
- const w=P.filter(p=>p.cost>0&&p.price>0),av=w.length?w.reduce((a,p)=>a+(p.price/p.cost-1)*100,0)/w.length:0,nb=P.filter(p=>!p.barcode).length,lu=P.reduce((m,p)=>Math.max(m,p.updatedAt||0),0);
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const w=P.filter(p=>p.cost>0&&p.price>0),mg=p=>(p.price/p.cost-1)*100,av=w.length?w.reduce((a,p)=>a+mg(p),0)/w.length:0;
+ const nb=P.filter(p=>!p.barcode).length,noc=P.filter(p=>!(p.cost>0)).length,loss=P.filter(p=>p.cost>0&&p.price<p.cost).length,lu=P.reduce((m,p)=>Math.max(m,p.updatedAt||0),0);
  $('stats').innerHTML=[['Productos',P.length],['Recargo promedio',av.toFixed(1)+' %'],['Sin código de barras',nb],['Última actualización',lu?new Date(lu).toLocaleDateString('es-AR'):'—']].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ const li=a=>a.length?a.map(x=>'<div class="li"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join(''):'<div class="mu">Sin datos todavía.</div>';
+ const al=[];if(loss)al.push('Hay '+loss+' producto(s) con precio de venta menor al costo');if(noc)al.push(noc+' producto(s) sin costo cargado (no se puede calcular el margen)');
+ const low=[...w].sort((a,b)=>mg(a)-mg(b)).slice(0,5).map(p=>[esc(p.name),mg(p).toFixed(1)+' %']);
+ const rec=[...P].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5).map(p=>[esc(p.name),money(p.price)]);
+ const bk=[['< 10%',-1e9,10],['10–20%',10,20],['20–30%',20,30],['30–50%',30,50],['> 50%',50,1e9]].map(([l,a,b])=>[l,w.filter(p=>mg(p)>=a&&mg(p)<b).length]),mx=Math.max(1,...bk.map(x=>x[1]));
+ const vh=H.slice(0,5).map(x=>[esc(x.text),new Date(x.ts).toLocaleDateString('es-AR')]);
+ $('dp').innerHTML=
+  '<div class="card"><h2>Atención</h2>'+(al.length?al.map(a=>'<div class="al">⚠ '+a+'</div>').join(''):'<div class="ok">Todo en orden: no hay precios bajo el costo ni productos sin costo.</div>')+'</div>'+
+  '<div class="card"><h2>Acciones rápidas</h2><div class="row"><button class="p" data-go="prod" data-f="nn">＋ Nuevo producto</button><button data-go="prod" data-s="1">📷 Buscar con cámara</button><button data-go="var" data-f="vp">% Aplicar variación</button><button data-go="exp">🏷️ Cartelitos</button></div></div>'+
+  '<div class="card"><h2>Menor margen</h2>'+li(low)+'</div>'+
+  '<div class="card"><h2>Cambios recientes</h2>'+li(rec)+'</div>'+
+  '<div class="card"><h2>Distribución de recargos</h2>'+bk.map(([l,n])=>'<div class="bar"><span>'+l+'</span><i style="width:'+Math.round(n/mx*70)+'%"></i><b>'+n+'</b></div>').join('')+'</div>'+
+  '<div class="card"><h2>Últimas variaciones</h2>'+li(vh)+'</div>';
 }
 function render(){
  const q=$('q').value.toLowerCase(),f=P.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.barcode||'').includes(q));
@@ -212,7 +243,7 @@ function render(){
   tr.querySelector('.s').checked=sel.has(p.id);tb.appendChild(tr)});
  $('cnt').textContent=f.length?f.length+' de '+P.length+' productos':'Todavía no hay productos. Cargá el primero arriba.';$('vn').textContent=sel.size;
 }
-function renderH(){const h=$('hist');h.innerHTML='';if(!H.length){h.textContent='Todavía no hay variaciones.';return}
+function renderH(){stats();const h=$('hist');h.innerHTML='';if(!H.length){h.textContent='Todavía no hay variaciones.';return}
  H.forEach(x=>{const d=document.createElement('div');d.textContent=new Date(x.ts).toLocaleString('es-AR')+' — '+x.text+(x.by?' ('+x.by+')':'');h.appendChild(d)})}
 
 async function upd(id,patch){
@@ -234,6 +265,7 @@ $('tb').addEventListener('click',async e=>{
  if(!confirm('¿Borrar "'+p.name+'"?'))return;sel.delete(id);try{await deleteDoc(doc(db,'products',id))}catch(er){fail(er)}
 });
 $('all').onchange=e=>{const q=$('q').value.toLowerCase();P.filter(p=>!q||p.name.toLowerCase().includes(q)).forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));render()};
+$('dp').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;document.querySelector('.tabs [data-t='+b.dataset.go+']').click();if(b.dataset.s)$('sq').click();else if(b.dataset.f)$(b.dataset.f).focus()});
 $('q').oninput=render;$('so').onchange=render;
 ['nn','nc','nm','np'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()}));
 
@@ -309,7 +341,7 @@ $('cs').onclick=async()=>{
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['prod','var','exp','cfg'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));$('vn').textContent=sel.size});
+ ['home','prod','var','exp','cfg'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));$('vn').textContent=sel.size});
 
 // ---- Exportar
 const pick=()=>$('es').value==='sel'?P.filter(p=>sel.has(p.id)):P;
