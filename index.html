@@ -83,6 +83,16 @@ td input.pv{background:var(--tag);border-color:#e5b800;color:#2b2200;font:700 19
  td input,td input.n,td input.pv{width:100%;border-color:var(--bd)}
  td input.pv{text-align:left}
 }
+
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.uc{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card);box-shadow:var(--sh)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+label.ck input{min-height:0;margin-top:4px}
+.badge{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
+td select{width:100%;border-color:transparent;background:transparent}
+td select:hover{border-color:var(--bd)}
+@media(min-width:721px){td select.v{width:104px}}
 </style>
 </head>
 <body>
@@ -92,31 +102,40 @@ td input.pv{background:var(--tag);border-color:#e5b800;color:#2b2200;font:700 19
   <input id="em" type="email" placeholder="Email" autocomplete="username">
   <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password">
   <button class="p" id="go" style="width:100%">Ingresar</button>
-  <p><button id="reset" style="border:0;background:none;color:var(--ac);padding:0">Olvidé mi contraseña</button></p>
+  <p><button id="reset" style="border:0;background:none;color:var(--ac);padding:0;min-height:0">Olvidé mi contraseña</button></p>
   <p class="mu" id="le"></p>
+</div>
+
+<div id="nope" class="card hide" style="max-width:420px;margin:12vh auto;text-align:center">
+  <h2 style="color:var(--ink);text-transform:none;font-size:26px">Cuenta sin habilitar</h2>
+  <p class="mu" id="nm"></p><button id="out2">Salir</button>
 </div>
 
 <div id="app" class="hide">
 <header><img id="hl" class="hide" alt="Logo"><div id="bn">Precios</div><span id="who"></span><button id="th" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">🌙</button><button id="out">Salir</button></header>
 <main>
  <div id="msg" class="hide"></div>
- <div class="tabs"><button data-t="home" class="on">Inicio</button><button data-t="prod">Productos</button><button data-t="var">Variaciones</button><button data-t="exp">Exportar</button><button data-t="cfg">Ajustes</button></div>
+ <div class="tabs">
+  <button data-t="home" class="on">Inicio</button><button data-t="prod">Productos</button><button data-t="var" data-p="variations">Variaciones</button><button data-t="exp" data-p="export">Exportar</button><button data-t="cfg" data-p="cfg">Ajustes</button><button data-t="usr" data-p="admin">Usuarios</button>
+ </div>
 
  <section id="t-home"><div class="stats" id="stats"></div><div class="dg" id="dp"></div></section>
+
  <section id="t-prod" class="hide">
-  <div class="card"><h2>Nuevo producto</h2>
+  <div class="card" id="newcard"><h2>Nuevo producto</h2>
    <div class="row">
     <input id="nn" placeholder="Nombre" style="flex:2 1 170px">
     <input id="nb" placeholder="Cód. barras (opcional)" inputmode="numeric" style="flex:1 1 150px"><button id="sb" aria-label="Escanear con la cámara" title="Escanear con la cámara">📷</button>
-    <input id="nc" placeholder="Costo $" type="number" step="any" style="width:100px">
-    <input id="nm" placeholder="Recargo % (vacío = global)" type="number" step="any" style="width:170px">
+    <input id="nc" class="cx" placeholder="Costo $" type="number" step="any" style="width:100px">
+    <select id="iv" class="cx" aria-label="IVA"><option value="0">Sin IVA</option><option value="10.5">IVA 10,5%</option><option value="21" selected>IVA 21%</option></select>
+    <input id="nm" class="cx" placeholder="Recargo % (vacío = global)" type="number" step="any" style="width:170px">
     <input id="np" placeholder="Precio venta $" type="number" step="any" style="width:120px">
     <button class="p" id="add">Agregar</button>
    </div>
-   <p class="mu" style="margin:8px 0 0">Completá el recargo o el precio de venta: el otro se calcula solo.</p></div>
+   <p class="mu cx" style="margin:8px 0 0">Completá el recargo o el precio de venta: el otro se calcula solo.</p></div>
   <div class="card">
    <div class="row" style="margin-bottom:8px"><input id="q" placeholder="Buscar por nombre o código…" style="flex:1 1 220px"><button id="sq" aria-label="Escanear con la cámara" title="Escanear con la cámara">📷</button><select id="so" aria-label="Ordenar"><option value="name">A–Z</option><option value="recent">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option></select></div>
-   <div class="tw"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Seleccionar todos"></th><th>Nombre</th><th>Cód. barras</th><th>Costo</th><th>Recargo %</th><th>Precio venta</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+   <div class="tw"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Seleccionar todos"></th><th>Nombre</th><th>Cód. barras</th><th class="cx">Costo</th><th class="cx">IVA</th><th class="cx">Recargo %</th><th>Precio venta</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
    <p class="mu" id="cnt"></p></div>
  </section>
 
@@ -133,35 +152,46 @@ td input.pv{background:var(--tag);border-color:#e5b800;color:#2b2200;font:700 19
 
  <section id="t-exp" class="hide">
   <div class="card"><h2>Exportar</h2>
-   <div class="row"><select id="es"><option value="all">Toda la lista</option><option value="sel">Solo seleccionados</option></select></div><br>
+   <div class="row"><select id="es"><option value="all">Toda la lista</option><option value="sel">Solo seleccionados</option></select>
+    <label class="ck hide" id="ecw"><input type="checkbox" id="ec"> Incluir costos en el PDF y el Excel</label></div><br>
    <div class="row"><button class="p" id="xpdf">Lista en PDF</button><button class="p" id="xxls">Excel (.xlsx)</button><button class="p" id="xtag">Cartelitos de góndola (PDF)</button></div>
    <p class="mu">Los cartelitos salen en hojas A4 (3 × 7) con logo, nombre, precio y código.</p></div>
  </section>
 
  <section id="t-cfg" class="hide">
-  <div class="card"><h2>Datos del negocio</h2>
+  <div class="card" data-p="settings"><h2>Datos del negocio</h2>
    <div class="row"><input id="cn" placeholder="Nombre del negocio" style="flex:1 1 240px"><input id="cl" type="file" accept="image/*"><button id="cld" class="d">Quitar logo</button></div></div>
-  <div class="card"><h2>Precios</h2>
-   <div class="row"><label>Recargo global %</label><input id="gm" type="number" step="any" style="width:90px">
-    <label>Redondear a</label><select id="rd"><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="50">$50</option></select></div>
-   <p class="mu">El recargo global se usa en los productos que no tienen recargo propio.</p></div>
-  <button class="p" id="cs">Guardar ajustes</button>
+  <div class="card" data-p="settings"><h2>Precios</h2>
+   <div class="row"><label>Redondear a</label><select id="rd"><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="50">$50</option></select>
+    <label>Costo cargado</label><select id="vm"><option value="incl">con IVA incluido</option><option value="excl">sin IVA (se le suma el IVA del producto)</option></select></div>
+   <p class="mu">Si el costo es sin IVA, el precio sale de: costo + IVA del producto + recargo.</p>
+   <button class="p" id="cs">Guardar ajustes</button></div>
+  <div class="card" data-p="costs"><h2>Recargo global</h2>
+   <div class="row"><input id="gm" type="number" step="any" style="width:100px" placeholder="%"><button id="gs">Guardar</button><button id="gr" class="d">Guardar y recalcular todos los precios</button></div>
+   <p class="mu">Se usa en los productos nuevos sin recargo propio. "Recalcular" reemplaza el precio de TODOS los productos con costo por costo + IVA + este recargo.</p></div>
+ </section>
+
+ <section id="t-usr" class="hide">
+  <div class="card"><h2>Agregar usuario</h2>
+   <div class="row"><input id="eml" type="email" placeholder="Email del usuario" style="flex:1 1 220px"><input id="enm" placeholder="Nombre" style="flex:1 1 140px"><button class="p" id="ua">Dar acceso</button></div>
+   <p class="mu">Primero creá la cuenta en Firebase (Authentication > Users > Add user). Acá solo le das acceso y elegís sus permisos.</p></div>
+  <div id="ul"></div>
  </section>
 </main>
 </div>
 
-<div id="scan" class="hide" style="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<div id="scan" class="hide" style="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px">
  <div id="reader" style="width:min(420px,100%)"></div>
  <p style="color:#fff;margin:0">Apuntá la cámara al código de barras</p>
  <button id="scx">Cancelar</button>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,addDoc,setDoc,updateDoc,deleteDoc,writeBatch,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,addDoc,setDoc,updateDoc,deleteDoc,deleteField,writeBatch,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Configuración de la app web de Firebase
 const firebaseConfig={
@@ -178,14 +208,18 @@ const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:pe
 const $=i=>document.getElementById(i);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const money=n=>'$ '+Number(n||0).toLocaleString('es-AR',{maximumFractionDigits:2});
-let R=1,G=0,B={},P=[],H=[],sel=new Set(),subs=[];
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let U=null,R=1,VM='incl',G=0,B={},PR=[],CO={},P=[],H=[],UL=[],sel=new Set(),subs=[],ds=[];
+const can=k=>!!U&&(U.admin===true||(U.perms&&U.perms[k]===true));
 const rd=x=>R>1?Math.round(x/R)*R:Math.round(x);
-const pr=(c,m)=>rd((c||0)*(1+(m??G)/100));
-const mk=(c,p)=>c>0?Math.round((p/c-1)*10000)/100:null;
+const base=(c,v)=>VM==='excl'?(c||0)*(1+(v||0)/100):(c||0);
+const pr=(c,m,v)=>rd(base(c,v)*(1+(m??G)/100));
+const mk=(c,p,v)=>{const b=base(c,v);return b>0?Math.round((p/b-1)*10000)/100:null};
 let mt;const msg=(t,err)=>{const m=$('msg');clearTimeout(mt);m.textContent=t;m.className=t?(err?'err':''):'hide';if(t)mt=setTimeout(()=>m.className='hide',err?7000:3500)};
-const fail=(e)=>msg('No se pudo guardar: '+(e.code||e.message),true);
+const fail=e=>msg(e.code==='permission-denied'?'No tenés permiso para hacer eso.':'No se pudo guardar: '+(e.code||e.message),true);
+const stop=a=>{a.forEach(f=>f());a.length=0};
 
-// ---- Marca (lectura pública para que se vea en el login)
+// ---- Marca (lectura pública)
 onSnapshot(doc(db,'meta','business'),s=>{B=s.exists()?s.data():{};brand()},()=>{});
 function brand(){
  const n=B.name||'Precios del kiosco';$('bn').textContent=n;$('ln').textContent=n;document.title=n;
@@ -193,88 +227,148 @@ function brand(){
  $('cn').value=B.name||'';
 }
 
-// ---- Login
+// ---- Login y acceso
 const errs={'auth/invalid-credential':'Email o contraseña incorrectos.','auth/invalid-email':'Email inválido.','auth/too-many-requests':'Demasiados intentos. Probá más tarde.','auth/network-request-failed':'Sin conexión.'};
 $('go').onclick=async()=>{$('le').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('le').textContent=errs[e.code]||'No se pudo ingresar.'}};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 $('reset').onclick=async()=>{const em=$('em').value.trim();if(!em){$('le').textContent='Escribí tu email primero.';return}try{await sendPasswordResetEmail(auth,em);$('le').textContent='Te enviamos un email para cambiar la contraseña.'}catch(e){$('le').textContent=errs[e.code]||'No se pudo enviar el email.'}};
-$('out').onclick=()=>signOut(auth);
+$('out').onclick=$('out2').onclick=()=>signOut(auth);
 const curTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const icon=()=>{$('th').textContent=curTheme()==='dark'?'☀️':'🌙'};
 $('th').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}icon()};
 icon();
+
 onAuthStateChanged(auth,u=>{
- subs.forEach(f=>f());subs=[];
- $('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(!u){P=[];return}
+ stop(subs);stop(ds);U=null;PR=[];CO={};
+ $('login').classList.toggle('hide',!!u);$('app').classList.add('hide');$('nope').classList.add('hide');
+ if(!u)return;
  $('who').textContent=u.email;
- subs.push(onSnapshot(collection(db,'products'),s=>{P=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.name.localeCompare(b.name,'es'));render()},fail));
- subs.push(onSnapshot(doc(db,'meta','settings'),s=>{const d=s.exists()?s.data():{};G=d.globalMarkup||0;R=d.round||1;$('gm').value=G;$('rd').value=R;render()},()=>{}));
- subs.push(onSnapshot(query(collection(db,'history'),orderBy('ts','desc'),limit(30)),s=>{H=s.docs.map(d=>d.data());renderH()},()=>{}));
+ subs.push(onSnapshot(doc(db,'users',u.email.toLowerCase()),s=>{
+  stop(ds);U=s.exists()?s.data():null;
+  const ok=!!U&&U.active===true;
+  $('app').classList.toggle('hide',!ok);$('nope').classList.toggle('hide',ok);
+  if(!ok){$('nm').textContent=U?'Tu cuenta está desactivada. Consultá con el administrador.':'Tu email todavía no tiene acceso. Pedile al administrador que te habilite.';return}
+  applyPerms();startData();
+ },()=>{$('nm').textContent='No se pudo verificar tu acceso.';$('nope').classList.remove('hide')}));
 });
+function applyPerms(){
+ document.querySelectorAll('[data-p]').forEach(el=>{const k=el.dataset.p;el.classList.toggle('hide',!(k==='cfg'?can('settings')||can('costs'):k==='admin'?U.admin===true:can(k)))});
+ document.querySelectorAll('.cx').forEach(el=>el.classList.toggle('hide',!can('costs')));
+ $('newcard').classList.toggle('hide',!can('create'));
+ $('ecw').classList.toggle('hide',!(can('costs')&&can('exportCosts')));
+ const oc=$('vb').querySelector('[value=cost]');oc.disabled=!can('costs');oc.hidden=!can('costs');if(!can('costs'))$('vb').value='price';
+ if(document.querySelector('.tabs button.on').classList.contains('hide'))go('home');
+}
+function startData(){
+ ds.push(onSnapshot(collection(db,'products'),s=>{PR=s.docs.map(d=>({id:d.id,...d.data()}));merge()},fail));
+ if(can('costs')){
+  ds.push(onSnapshot(collection(db,'costs'),s=>{CO={};s.docs.forEach(d=>CO[d.id]=d.data());merge()},fail));
+  ds.push(onSnapshot(doc(db,'meta','pricing'),s=>{G=s.exists()?s.data().globalMarkup||0:0;$('gm').value=G;merge()},()=>{}));
+ }else{CO={};G=0}
+ ds.push(onSnapshot(doc(db,'meta','settings'),s=>{const d=s.exists()?s.data():{};R=d.round||1;VM=d.vatMode||'incl';$('rd').value=R;$('vm').value=VM;merge()},()=>{}));
+ ds.push(onSnapshot(query(collection(db,'history'),orderBy('ts','desc'),limit(30)),s=>{H=s.docs.map(d=>d.data());renderH();stats()},()=>{}));
+ if(U.admin)ds.push(onSnapshot(collection(db,'users'),s=>{UL=s.docs.map(d=>d.data()).sort((a,b)=>(a.name||a.email).localeCompare(b.name||b.email,'es'));renderU()},fail));
+}
+function merge(){P=PR.map(p=>({...p,...(CO[p.id]||{})})).sort((a,b)=>a.name.localeCompare(b.name,'es'));render()}
+
+// ---- Inicio
+function stats(){
+ if(!U)return;const C=can('costs'),w=P.filter(p=>p.cost>0&&p.price>0),mg=p=>mk(p.cost,p.price,p.vat);
+ const nb=P.filter(p=>!p.barcode).length,lu=P.reduce((m,p)=>Math.max(m,p.updatedAt||0),0);
+ const av=w.length?w.reduce((a,p)=>a+mg(p),0)/w.length:0;
+ const st=[['Productos',P.length]];if(C)st.push(['Recargo promedio',av.toFixed(1)+' %']);st.push(['Sin código de barras',nb],['Última actualización',lu?new Date(lu).toLocaleDateString('es-AR'):'—']);
+ $('stats').innerHTML=st.map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ const li=a=>a.length?a.map(x=>'<div class="li"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join(''):'<div class="mu">Sin datos todavía.</div>';
+ const al=[];
+ if(C){const loss=P.filter(p=>p.cost>0&&p.price<base(p.cost,p.vat)).length,noc=P.filter(p=>!(p.cost>0)).length;
+  if(loss)al.push('Hay '+loss+' producto(s) con precio de venta menor al costo');if(noc)al.push(noc+' producto(s) sin costo cargado (no se puede calcular el margen)')}
+ const old=U.admin?PR.filter(p=>p.cost!==undefined||p.markup!==undefined).length:0;
+ let h='<div class="card"><h2>Atención</h2>'+(al.length?al.map(a=>'<div class="al">⚠ '+a+'</div>').join(''):'<div class="ok">Todo en orden.</div>')+
+  (old?'<div class="al">⚠ '+old+' producto(s) guardan el costo en el formato anterior, visible para todos. <button class="p" data-mig="1">Migrar ahora</button></div>':'')+'</div>';
+ const ac=[];if(can('create'))ac.push('<button class="p" data-go="prod" data-f="nn">＋ Nuevo producto</button>');ac.push('<button data-go="prod" data-s="1">📷 Buscar con cámara</button>');
+ if(can('variations'))ac.push('<button data-go="var" data-f="vp">% Aplicar variación</button>');if(can('export'))ac.push('<button data-go="exp">🏷️ Cartelitos</button>');
+ h+='<div class="card"><h2>Acciones rápidas</h2><div class="row">'+ac.join('')+'</div></div>';
+ if(C){
+  const low=[...w].sort((a,b)=>mg(a)-mg(b)).slice(0,5).map(p=>[esc(p.name),mg(p).toFixed(1)+' %']);
+  const bk=[['< 10%',-1e9,10],['10–20%',10,20],['20–30%',20,30],['30–50%',30,50],['> 50%',50,1e9]].map(([l,a,b])=>[l,w.filter(p=>mg(p)>=a&&mg(p)<b).length]),mx=Math.max(1,...bk.map(x=>x[1]));
+  h+='<div class="card"><h2>Menor margen</h2>'+li(low)+'</div>';
+  h+='<div class="card"><h2>Distribución de recargos</h2>'+bk.map(([l,n])=>'<div class="bar"><span>'+l+'</span><i style="width:'+Math.round(n/mx*70)+'%"></i><b>'+n+'</b></div>').join('')+'</div>';
+ }
+ h+='<div class="card"><h2>Cambios recientes</h2>'+li([...P].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5).map(p=>[esc(p.name),money(p.price)]))+'</div>';
+ h+='<div class="card"><h2>Últimas variaciones</h2>'+li(H.slice(0,5).map(x=>[esc(x.text),new Date(x.ts).toLocaleDateString('es-AR')]))+'</div>';
+ $('dp').innerHTML=h;
+}
+function go(t){const b=document.querySelector('.tabs [data-t='+t+']');if(b)b.click()}
+$('dp').addEventListener('click',e=>{
+ if(e.target.closest('[data-mig]')){migrate();return}
+ const b=e.target.closest('[data-go]');if(!b)return;go(b.dataset.go);
+ if(b.dataset.s)$('sq').click();else if(b.dataset.f)$(b.dataset.f).focus();
+});
+async function migrate(){
+ const l=PR.filter(p=>p.cost!==undefined||p.markup!==undefined);if(!l.length||!confirm('Se mueven los costos de '+l.length+' productos a una colección protegida. ¿Seguir?'))return;
+ try{for(let i=0;i<l.length;i+=200){const b=writeBatch(db);
+  l.slice(i,i+200).forEach(p=>{if(p.cost!==undefined)b.set(doc(db,'costs',p.id),{cost:p.cost});b.update(doc(db,'products',p.id),{cost:deleteField(),markup:deleteField()})});await b.commit()}
+  msg('Migración lista.')}catch(e){fail(e)}
+}
 
 // ---- Productos
-function stats(){
- const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const w=P.filter(p=>p.cost>0&&p.price>0),mg=p=>(p.price/p.cost-1)*100,av=w.length?w.reduce((a,p)=>a+mg(p),0)/w.length:0;
- const nb=P.filter(p=>!p.barcode).length,noc=P.filter(p=>!(p.cost>0)).length,loss=P.filter(p=>p.cost>0&&p.price<p.cost).length,lu=P.reduce((m,p)=>Math.max(m,p.updatedAt||0),0);
- $('stats').innerHTML=[['Productos',P.length],['Recargo promedio',av.toFixed(1)+' %'],['Sin código de barras',nb],['Última actualización',lu?new Date(lu).toLocaleDateString('es-AR'):'—']].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
- const li=a=>a.length?a.map(x=>'<div class="li"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join(''):'<div class="mu">Sin datos todavía.</div>';
- const al=[];if(loss)al.push('Hay '+loss+' producto(s) con precio de venta menor al costo');if(noc)al.push(noc+' producto(s) sin costo cargado (no se puede calcular el margen)');
- const low=[...w].sort((a,b)=>mg(a)-mg(b)).slice(0,5).map(p=>[esc(p.name),mg(p).toFixed(1)+' %']);
- const rec=[...P].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5).map(p=>[esc(p.name),money(p.price)]);
- const bk=[['< 10%',-1e9,10],['10–20%',10,20],['20–30%',20,30],['30–50%',30,50],['> 50%',50,1e9]].map(([l,a,b])=>[l,w.filter(p=>mg(p)>=a&&mg(p)<b).length]),mx=Math.max(1,...bk.map(x=>x[1]));
- const vh=H.slice(0,5).map(x=>[esc(x.text),new Date(x.ts).toLocaleDateString('es-AR')]);
- $('dp').innerHTML=
-  '<div class="card"><h2>Atención</h2>'+(al.length?al.map(a=>'<div class="al">⚠ '+a+'</div>').join(''):'<div class="ok">Todo en orden: no hay precios bajo el costo ni productos sin costo.</div>')+'</div>'+
-  '<div class="card"><h2>Acciones rápidas</h2><div class="row"><button class="p" data-go="prod" data-f="nn">＋ Nuevo producto</button><button data-go="prod" data-s="1">📷 Buscar con cámara</button><button data-go="var" data-f="vp">% Aplicar variación</button><button data-go="exp">🏷️ Cartelitos</button></div></div>'+
-  '<div class="card"><h2>Menor margen</h2>'+li(low)+'</div>'+
-  '<div class="card"><h2>Cambios recientes</h2>'+li(rec)+'</div>'+
-  '<div class="card"><h2>Distribución de recargos</h2>'+bk.map(([l,n])=>'<div class="bar"><span>'+l+'</span><i style="width:'+Math.round(n/mx*70)+'%"></i><b>'+n+'</b></div>').join('')+'</div>'+
-  '<div class="card"><h2>Últimas variaciones</h2>'+li(vh)+'</div>';
-}
 function render(){
- const q=$('q').value.toLowerCase(),f=P.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.barcode||'').includes(q));
- const so=$('so').value;if(so==='recent')f.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));else if(so==='pa')f.sort((a,b)=>(a.price||0)-(b.price||0));else if(so==='pd')f.sort((a,b)=>(b.price||0)-(a.price||0));
- stats();const tb=$('tb');tb.innerHTML='';
+ if(!U)return;stats();
+ const C=can('costs'),E=can('price'),D=can('delete'),q=$('q').value.toLowerCase();
+ const f=P.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.barcode||'').includes(q)),so=$('so').value;
+ if(so==='recent')f.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));else if(so==='pa')f.sort((a,b)=>(a.price||0)-(b.price||0));else if(so==='pd')f.sort((a,b)=>(b.price||0)-(a.price||0));
+ const tb=$('tb');tb.innerHTML='';
  f.forEach(p=>{const tr=document.createElement('tr');tr.dataset.id=p.id;
-  tr.innerHTML='<td class="c-s"><input type="checkbox" class="s" aria-label="Seleccionar"></td><td class="c-n" data-l="Nombre"><input data-f="name"></td><td class="c-b" data-l="Cód. barras"><input data-f="barcode" inputmode="numeric"></td><td class="c-c" data-l="Costo $"><input class="n" data-f="cost" type="number" step="any" inputmode="decimal"></td><td class="c-m" data-l="Recargo %"><input class="n" data-f="markup" type="number" step="any" inputmode="decimal" placeholder="global"></td><td class="c-p" data-l="Precio venta $"><input class="pv" data-f="price" type="number" step="any" inputmode="decimal"></td><td class="c-x"><button class="d x" aria-label="Borrar">✕</button></td>';
-  ['name','barcode','cost','markup','price'].forEach(k=>tr.querySelector('[data-f='+k+']').value=p[k]??'');
+  tr.innerHTML='<td class="c-s"><input type="checkbox" class="s" aria-label="Seleccionar"></td><td class="c-n" data-l="Nombre"><input data-f="name"></td><td class="c-b" data-l="Cód. barras"><input data-f="barcode" inputmode="numeric"></td>'+
+   (C?'<td class="c-c" data-l="Costo $"><input class="n" data-f="cost" type="number" step="any" inputmode="decimal"></td><td class="c-v" data-l="IVA"><select class="v" data-f="vat"><option value="0">Sin IVA</option><option value="10.5">10,5%</option><option value="21">21%</option></select></td><td class="c-m" data-l="Recargo %"><input class="n" data-f="markup" type="number" step="any" inputmode="decimal"></td>':'')+
+   '<td class="c-p" data-l="Precio venta $"><input class="pv" data-f="price" type="number" step="any" inputmode="decimal"></td><td class="c-x">'+(D?'<button class="d x" aria-label="Borrar">✕</button>':'')+'</td>';
+  const set=(k,v)=>{const el=tr.querySelector('[data-f='+k+']');if(el)el.value=v??''};
+  set('name',p.name);set('barcode',p.barcode);set('cost',p.cost);set('vat',String(p.vat||0));set('price',p.price);
+  set('markup',C&&p.cost>0?mk(p.cost,p.price,p.vat):'');
+  ['name','barcode','price','vat'].forEach(k=>{const el=tr.querySelector('[data-f='+k+']');if(el)el.disabled=!E});
   tr.querySelector('.s').checked=sel.has(p.id);tb.appendChild(tr)});
- $('cnt').textContent=f.length?f.length+' de '+P.length+' productos':'Todavía no hay productos. Cargá el primero arriba.';$('vn').textContent=sel.size;
+ $('cnt').textContent=f.length?f.length+' de '+P.length+' productos':(P.length?'Ningún producto coincide.':'Todavía no hay productos.');$('vn').textContent=sel.size;
 }
-function renderH(){stats();const h=$('hist');h.innerHTML='';if(!H.length){h.textContent='Todavía no hay variaciones.';return}
+function renderH(){const h=$('hist');h.innerHTML='';if(!H.length){h.textContent='Todavía no hay variaciones.';return}
  H.forEach(x=>{const d=document.createElement('div');d.textContent=new Date(x.ts).toLocaleString('es-AR')+' — '+x.text+(x.by?' ('+x.by+')':'');h.appendChild(d)})}
 
-async function upd(id,patch){
- const p=P.find(x=>x.id===id);if(!p)return;const m={...p,...patch};
- if('price' in patch&&patch.price==null)m.price=pr(m.cost,m.markup);
- else if('price' in patch){if(m.cost>0)m.markup=mk(m.cost,m.price)}
- else if('cost' in patch||'markup' in patch)m.price=pr(m.cost,m.markup);
- const {id:_,...body}=m;body.updatedAt=Date.now();
- try{await setDoc(doc(db,'products',id),body)}catch(e){fail(e)}
-}
-$('tb').addEventListener('change',e=>{
- const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.id;
+$('tb').addEventListener('change',async e=>{
+ const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.id,p=P.find(x=>x.id===id);if(!p)return;
  if(e.target.classList.contains('s')){e.target.checked?sel.add(id):sel.delete(id);$('vn').textContent=sel.size;return}
- const f=e.target.dataset.f,v=e.target.value;if(!f)return;
- upd(id,f==='name'||f==='barcode'?{[f]:v.trim()}:{[f]:num(v)});
+ const f=e.target.dataset.f,v=e.target.value,ref=doc(db,'products',id),t=Date.now();if(!f)return;
+ try{
+  if(f==='name')await updateDoc(ref,{name:v.trim(),updatedAt:t});
+  else if(f==='barcode'){const c=v.trim();if(c&&P.some(x=>x.id!==id&&x.barcode===c)){msg('Ese código ya está cargado en otro producto.',true);render();return}await updateDoc(ref,{barcode:c,updatedAt:t})}
+  else if(f==='price'){const n=num(v);if(n==null){render();return}await updateDoc(ref,{price:n,updatedAt:t})}
+  else if(f==='vat'){const nv=parseFloat(v)||0,patch={vat:nv,updatedAt:t};if(VM==='excl'&&p.cost>0)patch.price=pr(p.cost,mk(p.cost,p.price,p.vat)??G,nv);await updateDoc(ref,patch)}
+  else if(f==='markup'){const m=num(v);if(m==null||!(p.cost>0)){render();return}await updateDoc(ref,{price:pr(p.cost,m,p.vat),updatedAt:t})}
+  else if(f==='cost'){const c=num(v)||0,m=p.cost>0?mk(p.cost,p.price,p.vat):null,b=writeBatch(db);
+   b.set(doc(db,'costs',id),{cost:c});b.update(ref,{price:c>0?pr(c,m??G,p.vat):p.price,updatedAt:t});await b.commit()}
+ }catch(er){fail(er)}
 });
 $('tb').addEventListener('click',async e=>{
  if(!e.target.classList.contains('x'))return;const id=e.target.closest('tr').dataset.id,p=P.find(x=>x.id===id);
- if(!confirm('¿Borrar "'+p.name+'"?'))return;sel.delete(id);try{await deleteDoc(doc(db,'products',id))}catch(er){fail(er)}
+ if(!confirm('¿Borrar "'+p.name+'"?'))return;sel.delete(id);
+ try{const b=writeBatch(db);b.delete(doc(db,'products',id));b.delete(doc(db,'costs',id));await b.commit()}catch(er){fail(er)}
 });
 $('all').onchange=e=>{const q=$('q').value.toLowerCase();P.filter(p=>!q||p.name.toLowerCase().includes(q)).forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));render()};
-$('dp').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;document.querySelector('.tabs [data-t='+b.dataset.go+']').click();if(b.dataset.s)$('sq').click();else if(b.dataset.f)$(b.dataset.f).focus()});
 $('q').oninput=render;$('so').onchange=render;
 ['nn','nc','nm','np'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()}));
+$('add').onclick=async()=>{
+ const C=can('costs'),name=$('nn').value.trim(),bc=$('nb').value.trim(),cost=C?(num($('nc').value)||0):0,vat=C?(parseFloat($('iv').value)||0):0;
+ const m=C?num($('nm').value):null;let price=num($('np').value);
+ if(!name){msg('Poné un nombre.',true);return}
+ const dp=bc&&P.find(x=>x.barcode===bc);if(dp){msg('Ese código ya está cargado en "'+dp.name+'".',true);return}
+ if(price==null){if(C&&cost>0)price=pr(cost,m,vat);else{msg('Ingresá el precio de venta'+(C?' (o el costo y el recargo)':'')+'.',true);return}}
+ try{const ref=doc(collection(db,'products')),b=writeBatch(db);
+  b.set(ref,{name,barcode:bc,price,vat,updatedAt:Date.now()});if(C)b.set(doc(db,'costs',ref.id),{cost});
+  await b.commit();msg('');['nn','nb','nc','nm','np'].forEach(i=>$(i).value='');$('nn').focus()}catch(e){fail(e)}
+};
 
-// ---- Escáner de códigos de barras
-// Lectores USB/Bluetooth (modo teclado): escriben el código y envían Enter en el campo que esté activo.
+// ---- Escáner
 const dupCheck=c=>{const p=c&&P.find(x=>(x.barcode||'')===c);if(p)msg('Ese código ya está cargado: "'+p.name+'".',true)};
-$('nb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dupCheck(e.target.value.trim());$('nc').focus()}});
+$('nb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dupCheck(e.target.value.trim());($('nc').offsetParent?$('nc'):$('np')).focus()}});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.select()}});
-// Cámara del celular
 function scan(){return new Promise(async res=>{
  if(!window.Html5Qrcode){msg('No se pudo cargar el escáner.',true);return res(null)}
  $('scan').classList.remove('hide');
@@ -285,35 +379,30 @@ function scan(){return new Promise(async res=>{
  try{await sc.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:140}},t=>end(t),()=>{})}
  catch(e){msg('No se pudo usar la cámara. Revisá el permiso del navegador.',true);end(null)}
 })}
-$('sb').onclick=async()=>{const c=await scan();if(c){$('nb').value=c;dupCheck(c);$('nc').focus()}};
+$('sb').onclick=async()=>{const c=await scan();if(c){$('nb').value=c;dupCheck(c);($('nc').offsetParent?$('nc'):$('np')).focus()}};
 $('sq').onclick=async()=>{const c=await scan();if(!c)return;$('q').value=c;render();
  if(P.some(p=>(p.barcode||'')===c))msg('');
- else{$('nb').value=c;msg('No hay ningún producto con el código '+c+'. Lo dejé cargado en "Nuevo producto".',true);$('nn').focus()}};
-$('add').onclick=async()=>{
- const name=$('nn').value.trim(),cost=num($('nc').value)||0;let m=num($('nm').value),price=num($('np').value);
- if(!name){msg('Poné un nombre.',true);return}
- {const dp=P.find(x=>x.barcode&&x.barcode===$('nb').value.trim());if(dp){msg('Ese código ya está cargado en "'+dp.name+'".',true);return}}
- if(price!=null){if(cost>0)m=mk(cost,price)}else price=pr(cost,m);
- try{await addDoc(collection(db,'products'),{name,barcode:$('nb').value.trim(),cost,markup:m,price,updatedAt:Date.now()});msg('');['nn','nb','nc','nm','np'].forEach(i=>$(i).value='');$('nn').focus()}catch(e){fail(e)}
-};
+ else if(can('create')){$('nb').value=c;msg('No hay ningún producto con el código '+c+'. Lo dejé cargado en "Nuevo producto".',true);$('nn').focus()}
+ else msg('No hay ningún producto con el código '+c+'.',true)};
 
 // ---- Variaciones
 async function bulk(list,fn){
- for(let i=0;i<list.length;i+=400){const b=writeBatch(db);
-  list.slice(i,i+400).forEach(p=>b.update(doc(db,'products',p.id),{...fn(p),updatedAt:Date.now()}));await b.commit()}
+ for(let i=0;i<list.length;i+=200){const b=writeBatch(db);
+  list.slice(i,i+200).forEach(p=>{const r=fn(p);b.update(doc(db,'products',p.id),{...r.p,updatedAt:Date.now()});if(r.c)b.set(doc(db,'costs',p.id),r.c)});
+  await b.commit()}
 }
 const log=t=>addDoc(collection(db,'history'),{ts:Date.now(),text:t,by:auth.currentUser?.email||''}).catch(()=>{});
 $('vgo').onclick=async()=>{
  const pct=num($('vp').value);if(pct==null||pct===0){msg('Ingresá un porcentaje (ej. 5 o -6).',true);return}
- const base=$('vb').value,scope=$('vs').value,list=scope==='sel'?P.filter(p=>sel.has(p.id)):P;
+ const bs=can('costs')?$('vb').value:'price',scope=$('vs').value,list=scope==='sel'?P.filter(p=>sel.has(p.id)):P;
  if(!list.length){msg('No hay productos para modificar.',true);return}
- if(!confirm((pct>0?'Aumentar ':'Bajar ')+Math.abs(pct)+'% '+(base==='cost'?'el costo':'el precio de venta')+' de '+list.length+' productos?'))return;
+ if(!confirm((pct>0?'Aumentar ':'Bajar ')+Math.abs(pct)+'% '+(bs==='cost'?'el costo':'el precio de venta')+' de '+list.length+' productos?'))return;
  const f=1+pct/100;
  try{
   await bulk(list,p=>{
-   if(base==='cost'){const c=Math.round(p.cost*f*100)/100;return{cost:c,price:pr(c,p.markup)}}
-   const np=rd(p.price*f);return{price:np,markup:mk(p.cost,np)??p.markup??null}});
-  await log((pct>0?'+':'')+pct+'% '+(base==='cost'?'sobre costo':'sobre precio')+' · '+(scope==='sel'?list.length+' productos':'toda la lista'));
+   if(bs==='cost'){const c=Math.round((p.cost||0)*f*100)/100,m=p.cost>0?mk(p.cost,p.price,p.vat):null;return{p:{price:c>0?pr(c,m??G,p.vat):p.price},c:{cost:c}}}
+   return{p:{price:rd(p.price*f)}}});
+  await log((pct>0?'+':'')+pct+'% '+(bs==='cost'?'sobre costo':'sobre precio')+' · '+(scope==='sel'?list.length+' productos':'toda la lista'));
   $('vp').value='';msg('Variación aplicada a '+list.length+' productos.');
  }catch(e){fail(e)}
 };
@@ -330,37 +419,78 @@ $('cl').onchange=async e=>{
 };
 $('cld').onclick=async()=>{const {logo,lw,lh,...rest}=B;try{await setDoc(doc(db,'meta','business'),rest)}catch(e){fail(e)}};
 $('cs').onclick=async()=>{
- const g=num($('gm').value)||0,r=parseInt($('rd').value,10)||1;
  try{
   await setDoc(doc(db,'meta','business'),{...B,name:$('cn').value.trim()});
-  const changed=g!==G||r!==R;G=g;R=r;await setDoc(doc(db,'meta','settings'),{globalMarkup:g,round:r});
-  if(changed){await bulk(P.filter(p=>p.markup==null),p=>({price:pr(p.cost,null)}));await log('Ajustes de precios: recargo global '+g+'%, redondeo a $'+r)}
+  const r=parseInt($('rd').value,10)||1,vm=$('vm').value;
+  await setDoc(doc(db,'meta','settings'),{round:r,vatMode:vm});
+  if(r!==R||vm!==VM)await log('Ajustes: redondeo a $'+r+', costo '+(vm==='excl'?'sin IVA':'con IVA incluido'));
   msg('Ajustes guardados.');
  }catch(e){fail(e)}
 };
+$('gs').onclick=async()=>{try{await setDoc(doc(db,'meta','pricing'),{globalMarkup:num($('gm').value)||0});msg('Recargo global guardado.')}catch(e){fail(e)}};
+$('gr').onclick=async()=>{
+ const g=num($('gm').value)||0,l=P.filter(p=>p.cost>0);
+ if(!l.length){msg('No hay productos con costo cargado.',true);return}
+ if(!confirm('Se va a reemplazar el precio de '+l.length+' productos con costo + IVA + '+g+'% de recargo. ¿Seguir?'))return;
+ try{await setDoc(doc(db,'meta','pricing'),{globalMarkup:g});G=g;await bulk(l,p=>({p:{price:pr(p.cost,g,p.vat)}}));await log('Recargo global '+g+'% aplicado a '+l.length+' productos');msg('Precios recalculados.')}catch(e){fail(e)}
+};
 
+// ---- Usuarios y permisos
+const PERMS=[['costs','Ver y editar costos y recargos'],['price','Editar precios y datos de productos'],['create','Agregar productos'],['delete','Borrar productos'],['variations','Aplicar variaciones de precio'],['export','Exportar lista, Excel y cartelitos'],['exportCosts','Incluir costos en las exportaciones'],['settings','Ajustes del negocio, redondeo e IVA']];
+function renderU(){
+ const me=auth.currentUser?.email.toLowerCase(),box=$('ul');box.innerHTML='';
+ UL.forEach(u=>{const self=u.email===me,d=document.createElement('div');d.className='uc';d.dataset.e=u.email;
+  d.innerHTML='<div class="row" style="justify-content:space-between"><div><b>'+esc(u.name||u.email)+'</b> <span class="badge">'+esc(u.email)+'</span>'+(self?' <span class="badge">vos</span>':'')+'</div><div class="row">'+
+   '<label class="ck"><input type="checkbox" data-k="active"'+(u.active?' checked':'')+(self?' disabled':'')+'> Activo</label>'+
+   '<label class="ck"><input type="checkbox" data-k="admin"'+(u.admin?' checked':'')+(self?' disabled':'')+'> Administrador</label>'+(self?'':'<button class="d ud">Quitar</button>')+'</div></div>'+
+   (u.admin?'<p class="mu" style="margin:8px 0 0">Los administradores tienen todos los permisos y manejan usuarios.</p>':'<div class="pg" style="margin-top:10px">'+PERMS.map(([k,l])=>'<label class="ck"><input type="checkbox" data-k="perms.'+k+'"'+((u.perms||{})[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>');
+  box.appendChild(d)});
+}
+$('ul').addEventListener('change',async e=>{const k=e.target.dataset.k;if(!k)return;try{await updateDoc(doc(db,'users',e.target.closest('.uc').dataset.e),{[k]:e.target.checked})}catch(er){fail(er)}});
+$('ul').addEventListener('click',async e=>{if(!e.target.classList.contains('ud'))return;const em=e.target.closest('.uc').dataset.e;if(!confirm('¿Quitar el acceso de '+em+'? Su cuenta de Firebase sigue existiendo, pero no va a poder usar la app.'))return;try{await deleteDoc(doc(db,'users',em))}catch(er){fail(er)}});
+$('ua').onclick=async()=>{
+ const em=$('eml').value.trim().toLowerCase(),nm=$('enm').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(em)){msg('Email inválido.',true);return}
+ if(UL.some(u=>u.email===em)){msg('Ese usuario ya tiene acceso.',true);return}
+ try{await setDoc(doc(db,'users',em),{email:em,name:nm,active:true,admin:false,perms:{}});$('eml').value='';$('enm').value='';msg('Acceso creado. Ahora elegí sus permisos.')}catch(e){fail(e)}
+};
+
+// ---- Pestañas
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['home','prod','var','exp','cfg'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));$('vn').textContent=sel.size});
+ ['home','prod','var','exp','cfg','usr'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));$('vn').textContent=sel.size});
 
 // ---- Exportar
 const pick=()=>$('es').value==='sel'?P.filter(p=>sel.has(p.id)):P;
+const incC=()=>$('ec').checked&&can('costs')&&can('exportCosts');
 const stamp=()=>new Date().toISOString().slice(0,10);
 function dlf(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function logoPdf(d,x,y,mw,mh){if(!B.logo)return 0;const s=Math.min(mw/B.lw,mh/B.lh),w=B.lw*s;d.addImage(B.logo,'PNG',x,y,w,B.lh*s);return w}
-const ok=l=>{if(!l.length){msg('No hay productos para exportar.',true);return false}msg('');return true};
+const ok=l=>{if(!can('export')){msg('No tenés permiso para exportar.',true);return false}if(!l.length){msg('No hay productos para exportar.',true);return false}msg('');return true};
 $('xpdf').onclick=()=>{
- const l=pick();if(!ok(l))return;const d=new window.jspdf.jsPDF();let y=30;
- const head=()=>{const w=logoPdf(d,14,8,30,14);d.setFont('helvetica','bold');d.setFontSize(14);d.text((B.name||'Lista de precios'),14+(w?w+4:0),15);
-  d.setFontSize(9);d.setFont('helvetica','normal');d.text('Lista de precios — '+new Date().toLocaleDateString('es-AR'),14+(w?w+4:0),20);
-  y=30;d.setFont('helvetica','bold');d.setFontSize(10);d.text('Producto',14,y);d.text('Cód. barras',120,y);d.text('Precio',196,y,{align:'right'});y+=2;d.line(14,y,196,y);y+=6;d.setFont('helvetica','normal')};
- head();l.forEach((p,i)=>{if(y>282){d.addPage();head()}if(i%2){d.setFillColor(243,245,249);d.rect(14,y-5,182,7,'F')}d.text(d.splitTextToSize(p.name,100)[0],14,y);d.text(p.barcode||'',120,y);d.text(money(p.price),196,y,{align:'right'});y+=7});
+ const l=pick();if(!ok(l))return;const inc=incC(),d=new window.jspdf.jsPDF(),W=210,M=14;
+ const cx=inc?{b:100,c:162,p:W-M}:{b:132,p:W-M};let y=0,r=0;
+ const head=()=>{
+  d.setFillColor(15,27,45);d.rect(0,0,W,28,'F');let x=M;
+  if(B.logo){const lw=Math.min(34/B.lw,18/B.lh)*B.lw;d.setFillColor(255,255,255);d.roundedRect(M-2,4,lw+4,20,2,2,'F');logoPdf(d,M,5,34,18);x=M+lw+8}
+  d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(18);d.text(B.name||'Lista de precios',x,14);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.text('Lista de precios · '+new Date().toLocaleDateString('es-AR'),x,21);
+  d.setTextColor(0);y=38;r=0;d.setFillColor(228,233,241);d.rect(M-2,y-6,W-2*M+4,9,'F');d.setFont('helvetica','bold');d.setFontSize(10.5);
+  d.text('PRODUCTO',M,y);d.text('CÓD. BARRAS',cx.b,y);if(inc)d.text('COSTO',cx.c,y,{align:'right'});d.text('PRECIO',cx.p,y,{align:'right'});
+  y+=10;d.setFont('helvetica','normal');d.setFontSize(11.5)};
+ head();
+ l.forEach(p=>{if(y>277){d.addPage();head()}
+  if(r++%2){d.setFillColor(244,246,250);d.rect(M-2,y-6,W-2*M+4,9,'F')}
+  d.setFont('helvetica','normal');d.text(d.splitTextToSize(p.name,cx.b-M-4)[0],M,y);d.text(p.barcode||'',cx.b,y);
+  if(inc)d.text(money(p.cost),cx.c,y,{align:'right'});
+  d.setFont('helvetica','bold');d.setFontSize(12.5);d.text(money(p.price),cx.p,y,{align:'right'});d.setFontSize(11.5);y+=9});
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(120);d.text('Página '+i+' de '+n,W/2,291,{align:'center'})}
  dlf('lista-precios-'+stamp()+'.pdf',d.output('blob'));
 };
 $('xxls').onclick=()=>{
- const l=pick();if(!ok(l))return;
- const rows=[['Producto','Cód. barras','Costo','Recargo %','Precio de venta']].concat(l.map(p=>[p.name,p.barcode||'',p.cost,p.markup??G,p.price]));
- const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:36},{wch:16},{wch:10},{wch:10},{wch:14}];
+ const l=pick();if(!ok(l))return;const inc=incC();
+ const rows=[['Producto','Cód. barras','IVA %'].concat(inc?['Costo','Recargo %']:[]).concat(['Precio de venta'])].concat(l.map(p=>[p.name,p.barcode||'',p.vat||0].concat(inc?[p.cost||0,p.cost>0?mk(p.cost,p.price,p.vat):'']:[]).concat([p.price])));
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:36},{wch:16},{wch:8},{wch:12},{wch:12},{wch:14}];
  XLSX.utils.book_append_sheet(wb,ws,'Precios');
  dlf('precios-'+stamp()+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/octet-stream'}));
 };
