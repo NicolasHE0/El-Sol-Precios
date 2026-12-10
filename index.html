@@ -129,6 +129,48 @@ details[open]>summary{margin-bottom:12px}
  .tp{width:100%}
  #newcard input,#newcard select,#newcard button{flex:1 1 140px}
 }
+
+/* ---- menú lateral, ofertas y mostrador ---- */
+#pt{display:none}
+#side{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;background:var(--hd);color:#fff;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand img{max-height:38px;max-width:84px;background:#fff;border-radius:8px;padding:3px}
+.sfoot{display:flex;align-items:center;gap:8px}
+.sfoot button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.sfoot button:hover{background:rgba(255,255,255,.22)}
+.of{font-size:12px;font-weight:700;color:#dc2626;margin-top:2px}
+.mres{margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--bd);text-align:center;background:var(--card)}
+.mname{font:700 clamp(26px,4vw,54px)/1.1 'Barlow Condensed',sans-serif;padding:28px 20px 18px;word-break:break-word}
+.mprice{font:700 clamp(72px,15vw,220px)/1 'Barlow Condensed',sans-serif;padding:22px 12px;background:var(--tag);color:#141414}
+.mres.of .mprice{background:#dc2626;color:#fff}
+.mmeta{padding:14px 12px;color:var(--mu);font-size:17px}
+.mhint{padding:64px 20px;color:var(--mu);font-size:20px}
+.mbadge{display:inline-block;background:#dc2626;color:#fff;border-radius:99px;padding:2px 14px;font-weight:700}
+#mlist .li{cursor:pointer;font-size:18px;padding:12px 4px}
+#mlist .li:hover{background:var(--bg)}
+body.kiosk #side{display:none}
+body.kiosk main{padding:16px}
+@media(min-width:721px){
+ #app{display:flex;min-height:100vh}
+ #side{flex-direction:column;align-items:stretch;align-self:flex-start;height:100vh;width:240px;flex:none;padding:18px 12px;gap:6px;box-shadow:none}
+ .brand{flex:none;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:8px}
+ .brand img{max-height:46px;max-width:64px}
+ #bn{white-space:normal;line-height:1.05;font-size:24px}
+ #side .tabs{flex-direction:column;flex:1;margin:0;border:0;overflow:auto;gap:2px;position:static;padding:0}
+ #side .tabs button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:10px;padding:10px 12px;color:rgba(255,255,255,.78);background:none;font-size:15px;min-height:42px}
+ #side .tabs button:hover{background:rgba(255,255,255,.09);color:#fff}
+ #side .tabs button.on{background:var(--ac);color:var(--act)}
+ #side .tabs i{display:inline-block;font-style:normal;width:22px;text-align:center}
+ .sfoot{flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+ #who{display:block;flex-basis:100%;font-size:12px;opacity:.75;word-break:break-all}
+ main{flex:1;min-width:0;max-width:none;margin:0;padding:28px 40px}
+ main>section{max-width:1200px}
+ #pt{display:block;font:700 34px 'Barlow Condensed',sans-serif;margin:0 0 18px}
+ .dg{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+ .tw{max-height:calc(100vh - 380px);min-height:260px;overflow:auto}
+ th{position:sticky;top:0;background:var(--card);z-index:2}
+ #msg{left:calc(50% + 120px)}
+}
 </style>
 </head>
 <body>
@@ -148,14 +190,49 @@ details[open]>summary{margin-bottom:12px}
 </div>
 
 <div id="app" class="hide">
-<header><img id="hl" class="hide" alt="Logo"><div id="bn">Precios</div><span id="who"></span><button id="th" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">🌙</button><button id="out">Salir</button></header>
+<aside id="side">
+ <div class="brand"><img id="hl" class="hide" alt="Logo"><div id="bn">Precios</div></div>
+ <nav class="tabs">
+  <button data-t="home" class="on"><i>🏠</i><span>Inicio</span></button>
+  <button data-t="mos"><i>🔍</i><span>Mostrador</span></button>
+  <button data-t="prod"><i>📦</i><span>Productos</span></button>
+  <button data-t="ofe" data-p="offers"><i>🏷️</i><span>Ofertas</span></button>
+  <button data-t="var" data-p="variations"><i>📈</i><span>Variaciones</span></button>
+  <button data-t="imp" data-p="costs"><i>📥</i><span>Importar</span></button>
+  <button data-t="exp" data-p="export"><i>🖨️</i><span>Exportar</span></button>
+  <button data-t="cfg" data-p="cfg"><i>⚙️</i><span>Ajustes</span></button>
+  <button data-t="usr" data-p="admin"><i>👥</i><span>Usuarios</span></button>
+ </nav>
+ <div class="sfoot"><span id="who"></span><button id="th" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">🌙</button><button id="out">Salir</button></div>
+</aside>
 <main>
  <div id="msg" class="hide"></div>
- <div class="tabs">
-  <button data-t="home" class="on"><i>🏠</i><span>Inicio</span></button><button data-t="prod"><i>📦</i><span>Productos</span></button><button data-t="var" data-p="variations"><i>📈</i><span>Variaciones</span></button><button data-t="imp" data-p="costs"><i>📥</i><span>Importar</span></button><button data-t="exp" data-p="export"><i>🖨️</i><span>Exportar</span></button><button data-t="cfg" data-p="cfg"><i>⚙️</i><span>Ajustes</span></button><button data-t="usr" data-p="admin"><i>👥</i><span>Usuarios</span></button>
- </div>
+ <h1 id="pt">Inicio</h1>
 
  <section id="t-home"><div class="stats" id="stats"></div><div class="dg" id="dp"></div></section>
+
+ <section id="t-mos" class="hide">
+  <div class="card">
+   <div class="row"><input id="mq" placeholder="Escaneá el código o escribí el nombre…" autocomplete="off" style="flex:1 1 280px;font-size:20px;min-height:54px"><button id="mcam" aria-label="Escanear con la cámara">📷</button><button id="mfs">⛶ Pantalla completa</button></div>
+   <div id="mlist"></div>
+   <div id="mres" class="mres"><div class="mhint">Escaneá un producto o escribí su nombre para ver el precio</div></div>
+  </div>
+ </section>
+
+ <section id="t-ofe" class="hide">
+  <div class="card"><h2>Nueva oferta</h2>
+   <div class="row">
+    <input id="ofp" list="dl" placeholder="Producto (nombre o código)" style="flex:2 1 220px"><button id="ofc" aria-label="Escanear con la cámara">📷</button>
+    <input id="ofd" type="number" step="any" placeholder="Descuento %" style="width:130px">
+    <input id="ofn" type="number" step="any" placeholder="o precio de oferta $" style="width:170px">
+    <label class="mu">Vence el <input id="ofu" type="date"></label>
+    <button class="p" id="ofg">Crear oferta</button></div>
+   <label class="ck hide" id="ofsw" style="margin-top:10px"><input type="checkbox" id="ofs"> Aplicar el descuento % a los <b id="ofsn">0</b> productos seleccionados en Productos</label>
+   <p class="mu">La oferta vale hasta el final del día elegido. Después el precio vuelve solo al normal, sin que tengas que hacer nada.</p>
+   <datalist id="dl"></datalist></div>
+  <div class="card"><h2>Ofertas vigentes</h2><div id="ofl"></div></div>
+  <div class="card hide" id="ofx"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Vencidas</h2><button id="ofcl" class="d">Quitar vencidas</button></div><div id="ofle"></div></div>
+ </section>
 
  <section id="t-prod" class="hide">
   <details class="card" id="newcard" open><summary>＋ Nuevo producto</summary>
@@ -168,7 +245,7 @@ details[open]>summary{margin-bottom:12px}
     <input id="np" placeholder="Precio venta $" type="number" step="any" style="width:120px">
     <button class="p" id="add">Agregar</button>
    </div>
-   <p class="mu cx" style="margin:8px 0 0">Completá el recargo o el precio de venta: el otro se calcula solo.</p></details>
+   <p class="mu cx" style="margin:8px 0 0">Precio = (costo + IVA) + recargo. Completá el recargo o el precio de venta: el otro se calcula solo.</p></details>
   <div class="card">
    <div class="row srch"><input id="q" placeholder="Buscar por nombre o código…" style="flex:1 1 220px"><button id="sq" aria-label="Escanear con la cámara" title="Escanear con la cámara">📷</button><select id="so" aria-label="Ordenar"><option value="name">A–Z</option><option value="recent">Recientes</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option></select></div>
    <div class="tw"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Seleccionar todos"></th><th>Nombre</th><th>Cód. barras</th><th class="cx">Costo</th><th class="cx">IVA</th><th class="cx">Recargo %</th><th>Precio venta</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
@@ -183,6 +260,11 @@ details[open]>summary{margin-bottom:12px}
     <select id="vs"><option value="all">a toda la lista</option><option value="sel">solo a los seleccionados</option></select>
     <button class="p" id="vgo">Aplicar</button></div>
    <p class="mu">Para "solo seleccionados", tildá productos en la pestaña Productos. Seleccionados: <b id="vn">0</b></p></div>
+  <div class="card"><h2>Asignar IVA</h2>
+   <div class="row"><select id="avt"><option value="21">IVA 21%</option><option value="10.5">IVA 10,5%</option><option value="0">Sin IVA</option></select>
+    <select id="avs"><option value="all">a toda la lista</option><option value="sel">solo a los seleccionados</option></select>
+    <button class="p" id="avg">Asignar</button></div>
+   <label class="ck cx" style="margin-top:10px"><input type="checkbox" id="avr"> Recalcular el precio de venta: costo + IVA, y sobre ese total el recargo que ya tenía cada producto</label></div>
   <div class="card"><h2>Historial</h2><div id="hist" class="mu"></div></div>
  </section>
 
@@ -226,9 +308,8 @@ details[open]>summary{margin-bottom:12px}
   <div class="card" data-p="settings"><h2>Datos del negocio</h2>
    <div class="row"><input id="cn" placeholder="Nombre del negocio" style="flex:1 1 240px"><input id="cl" type="file" accept="image/*"><button id="cld" class="d">Quitar logo</button></div></div>
   <div class="card" data-p="settings"><h2>Precios</h2>
-   <div class="row"><label>Redondear a</label><select id="rd"><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="50">$50</option></select>
-    <label>Costo cargado</label><select id="vm"><option value="incl">con IVA incluido</option><option value="excl">sin IVA (se le suma el IVA del producto)</option></select></div>
-   <p class="mu">Si el costo es sin IVA, el precio sale de: costo + IVA del producto + recargo.</p>
+   <div class="row"><label>Redondear a</label><select id="rd"><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="50">$50</option></select></div>
+   <p class="mu">El precio se calcula así: al costo se le suma el IVA del producto, y sobre ese total se suma el recargo.</p>
    <button class="p" id="cs">Guardar ajustes</button></div>
   <div class="card" data-p="costs"><h2>Recargo global</h2>
    <div class="row"><input id="gm" type="number" step="any" style="width:100px" placeholder="%"><button id="gs">Guardar</button><button id="gr" class="d">Guardar y recalcular todos los precios</button></div>
@@ -273,9 +354,12 @@ const $=i=>document.getElementById(i);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const money=n=>'$ '+Number(n||0).toLocaleString('es-AR',{maximumFractionDigits:2});
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let U=null,R=1,VM='incl',G=0,B={},PR=[],CO={},P=[],H=[],UL=[],sel=new Set(),subs=[],ds=[];
+let U=null,R=1,VM='excl',G=0,B={},PR=[],CO={},P=[],H=[],UL=[],sel=new Set(),subs=[],ds=[];
 const can=k=>!!U&&(U.admin===true||(U.perms&&U.perms[k]===true));
 const rd=x=>R>1?Math.round(x/R)*R:Math.round(x);
+const fd=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
+const live=p=>!!(p.offer&&p.offer.until>=Date.now()&&p.offer.price>0);
+const eff=p=>live(p)?Math.min(p.offer.price,p.price):p.price;
 const base=(c,v)=>VM==='excl'?(c||0)*(1+(v||0)/100):(c||0);
 const pr=(c,m,v)=>rd(base(c,v)*(1+(m??G)/100));
 const mk=(c,p,v)=>{const b=base(c,v);return b>0?Math.round((p/b-1)*10000)/100:null};
@@ -330,7 +414,7 @@ function startData(){
   ds.push(onSnapshot(collection(db,'costs'),s=>{CO={};s.docs.forEach(d=>CO[d.id]=d.data());merge()},fail));
   ds.push(onSnapshot(doc(db,'meta','pricing'),s=>{G=s.exists()?s.data().globalMarkup||0:0;$('gm').value=G;merge()},()=>{}));
  }else{CO={};G=0}
- ds.push(onSnapshot(doc(db,'meta','settings'),s=>{const d=s.exists()?s.data():{};R=d.round||1;VM=d.vatMode||'incl';$('rd').value=R;$('vm').value=VM;merge()},()=>{}));
+ ds.push(onSnapshot(doc(db,'meta','settings'),s=>{const d=s.exists()?s.data():{};R=d.round||1;$('rd').value=R;merge()},()=>{}));
  ds.push(onSnapshot(query(collection(db,'history'),orderBy('ts','desc'),limit(30)),s=>{H=s.docs.map(d=>d.data());renderH();stats()},()=>{}));
  if(U.admin)ds.push(onSnapshot(collection(db,'users'),s=>{UL=s.docs.map(d=>d.data()).sort((a,b)=>(a.name||a.email).localeCompare(b.name||b.email,'es'));renderU()},fail));
 }
@@ -341,17 +425,18 @@ function stats(){
  if(!U)return;const C=can('costs'),w=P.filter(p=>p.cost>0&&p.price>0),mg=p=>mk(p.cost,p.price,p.vat);
  const nb=P.filter(p=>!p.barcode).length,lu=P.reduce((m,p)=>Math.max(m,p.updatedAt||0),0);
  const av=w.length?w.reduce((a,p)=>a+mg(p),0)/w.length:0;
- const st=[['Productos',P.length]];if(C)st.push(['Recargo promedio',av.toFixed(1)+' %']);st.push(['Sin código de barras',nb],['Última actualización',lu?new Date(lu).toLocaleDateString('es-AR'):'—']);
+ const st=[['Productos',P.length]];if(C)st.push(['Recargo promedio',av.toFixed(1)+' %']);const ofl=P.filter(live).sort((a,b)=>a.offer.until-b.offer.until),ofe=P.filter(p=>p.offer&&!live(p)).length;st.push(['Sin código de barras',nb]);if(ofl.length)st.push(['Ofertas vigentes',ofl.length]);st.push(['Última actualización',lu?new Date(lu).toLocaleDateString('es-AR'):'—']);
  $('stats').innerHTML=st.map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
  const li=a=>a.length?a.map(x=>'<div class="li"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join(''):'<div class="mu">Sin datos todavía.</div>';
  const al=[];
  if(C){const loss=P.filter(p=>p.cost>0&&p.price<base(p.cost,p.vat)).length,noc=P.filter(p=>!(p.cost>0)).length;
   if(loss)al.push('Hay '+loss+' producto(s) con precio de venta menor al costo');if(noc)al.push(noc+' producto(s) sin costo cargado (no se puede calcular el margen)')}
+ if(ofe&&can('offers'))al.push(ofe+' oferta(s) vencidas: el precio ya volvió al normal (podés quitarlas en Ofertas)');
  const old=U.admin?PR.filter(p=>p.cost!==undefined||p.markup!==undefined).length:0;
  let h='<div class="card"><h2>Atención</h2>'+(al.length?al.map(a=>'<div class="al">⚠ '+a+'</div>').join(''):'<div class="ok">Todo en orden.</div>')+
   (old?'<div class="al">⚠ '+old+' producto(s) guardan el costo en el formato anterior, visible para todos. <button class="p" data-mig="1">Migrar ahora</button></div>':'')+'</div>';
- const ac=[];if(can('create'))ac.push('<button class="p" data-go="prod" data-f="nn">＋ Nuevo producto</button>');ac.push('<button data-go="prod" data-s="1">📷 Buscar con cámara</button>');
- if(can('variations'))ac.push('<button data-go="var" data-f="vp">% Aplicar variación</button>');if(can('export'))ac.push('<button data-go="exp">🏷️ Cartelitos</button>');
+ const ac=[];if(can('create'))ac.push('<button class="p" data-go="prod" data-f="nn">＋ Nuevo producto</button>');ac.push('<button data-go="mos">🔍 Modo mostrador</button>');ac.push('<button data-go="prod" data-s="1">📷 Buscar con cámara</button>');
+ if(can('variations'))ac.push('<button data-go="var" data-f="vp">% Aplicar variación</button>');if(can('offers'))ac.push('<button data-go="ofe" data-f="ofp">🏷️ Crear oferta</button>');if(can('export'))ac.push('<button data-go="exp">🖨️ Cartelitos</button>');
  h+='<div class="card"><h2>Acciones rápidas</h2><div class="row">'+ac.join('')+'</div></div>';
  if(C){
   const low=[...w].sort((a,b)=>mg(a)-mg(b)).slice(0,5).map(p=>[esc(p.name),mg(p).toFixed(1)+' %']);
@@ -359,6 +444,7 @@ function stats(){
   h+='<div class="card"><h2>Menor margen</h2>'+li(low)+'</div>';
   h+='<div class="card"><h2>Distribución de recargos</h2>'+bk.map(([l,n])=>'<div class="bar"><span>'+l+'</span><i style="width:'+Math.round(n/mx*70)+'%"></i><b>'+n+'</b></div>').join('')+'</div>';
  }
+ if(ofl.length)h+='<div class="card"><h2>Ofertas vigentes</h2>'+li(ofl.slice(0,5).map(p=>[esc(p.name),money(p.offer.price)+' · hasta '+fd(p.offer.until)]))+'</div>';
  h+='<div class="card"><h2>Cambios recientes</h2>'+li([...P].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,5).map(p=>[esc(p.name),money(p.price)]))+'</div>';
  h+='<div class="card"><h2>Últimas variaciones</h2>'+li(H.slice(0,5).map(x=>[esc(x.text),new Date(x.ts).toLocaleDateString('es-AR')]))+'</div>';
  $('dp').innerHTML=h;
@@ -378,7 +464,7 @@ async function migrate(){
 
 // ---- Productos
 function render(){
- if(!U)return;stats();
+ if(!U)return;stats();if(!$('t-ofe').classList.contains('hide'))renderOf();
  const C=can('costs'),E=can('price'),D=can('delete'),q=$('q').value.toLowerCase();
  const f=P.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.barcode||'').includes(q)),so=$('so').value;
  if(so==='recent')f.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));else if(so==='pa')f.sort((a,b)=>(a.price||0)-(b.price||0));else if(so==='pd')f.sort((a,b)=>(b.price||0)-(a.price||0));
@@ -386,7 +472,7 @@ function render(){
  f.forEach(p=>{const tr=document.createElement('tr');tr.dataset.id=p.id;
   tr.innerHTML='<td class="c-s"><input type="checkbox" class="s" aria-label="Seleccionar"></td><td class="c-n" data-l="Nombre"><input data-f="name"></td><td class="c-b" data-l="Cód. barras"><input data-f="barcode" inputmode="numeric"></td>'+
    (C?'<td class="c-c" data-l="Costo $"><input class="n" data-f="cost" type="number" step="any" inputmode="decimal"></td><td class="c-v" data-l="IVA"><select class="v" data-f="vat"><option value="0">Sin IVA</option><option value="10.5">10,5%</option><option value="21">21%</option></select></td><td class="c-m" data-l="Recargo %"><input class="n" data-f="markup" type="number" step="any" inputmode="decimal"></td>':'')+
-   '<td class="c-p" data-l="Precio venta $"><input class="pv" data-f="price" type="number" step="any" inputmode="decimal"></td><td class="c-x">'+(D?'<button class="d x" aria-label="Borrar">✕</button>':'')+'</td>';
+   '<td class="c-p" data-l="Precio venta $"><input class="pv" data-f="price" type="number" step="any" inputmode="decimal">'+(live(p)?'<div class="of">OFERTA '+money(p.offer.price)+' · hasta '+fd(p.offer.until)+'</div>':'')+'</td><td class="c-x">'+(D?'<button class="d x" aria-label="Borrar">✕</button>':'')+'</td>';
   const set=(k,v)=>{const el=tr.querySelector('[data-f='+k+']');if(el)el.value=v??''};
   set('name',p.name);set('barcode',p.barcode);set('cost',p.cost);set('vat',String(p.vat||0));set('price',p.price);
   set('markup',C&&p.cost>0?mk(p.cost,p.price,p.vat):'');
@@ -486,9 +572,9 @@ $('cld').onclick=async()=>{const {logo,lw,lh,...rest}=B;try{await setDoc(doc(db,
 $('cs').onclick=async()=>{
  try{
   await setDoc(doc(db,'meta','business'),{...B,name:$('cn').value.trim()});
-  const r=parseInt($('rd').value,10)||1,vm=$('vm').value;
-  await setDoc(doc(db,'meta','settings'),{round:r,vatMode:vm});
-  if(r!==R||vm!==VM)await log('Ajustes: redondeo a $'+r+', costo '+(vm==='excl'?'sin IVA':'con IVA incluido'));
+  const r=parseInt($('rd').value,10)||1;
+  await setDoc(doc(db,'meta','settings'),{round:r,vatMode:'excl'});
+  if(r!==R)await log('Ajustes: redondeo a $'+r);
   msg('Ajustes guardados.');
  }catch(e){fail(e)}
 };
@@ -501,7 +587,7 @@ $('gr').onclick=async()=>{
 };
 
 // ---- Usuarios y permisos
-const PERMS=[['costs','Ver y editar costos y recargos'],['price','Editar precios y datos de productos'],['create','Agregar productos'],['delete','Borrar productos'],['variations','Aplicar variaciones de precio'],['export','Exportar lista, Excel y cartelitos'],['exportCosts','Incluir costos en las exportaciones'],['settings','Ajustes del negocio, redondeo e IVA']];
+const PERMS=[['costs','Ver y editar costos y recargos'],['price','Editar precios y datos de productos'],['create','Agregar productos'],['delete','Borrar productos'],['variations','Aplicar variaciones de precio'],['export','Exportar lista, Excel y cartelitos'],['exportCosts','Incluir costos en las exportaciones'],['offers','Crear y quitar ofertas'],['settings','Ajustes del negocio, redondeo e IVA']];
 function renderU(){
  const me=auth.currentUser?.email.toLowerCase(),box=$('ul');box.innerHTML='';
  UL.forEach(u=>{const self=u.email===me,d=document.createElement('div');d.className='uc';d.dataset.e=u.email;
@@ -523,7 +609,7 @@ $('ua').onclick=async()=>{
 // ---- Pestañas
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['home','prod','var','imp','exp','cfg','usr'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));$('vn').textContent=sel.size});
+ ['home','mos','prod','ofe','var','imp','exp','cfg','usr'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));$('vn').textContent=sel.size;$('pt').textContent=b.querySelector('span').textContent;if(b.dataset.t==='mos')mosFocus();else if(b.dataset.t==='ofe')renderOf();window.scrollTo(0,0)});
 
 // ---- Exportar
 const pick=()=>$('es').value==='sel'?P.filter(p=>sel.has(p.id)):P;
@@ -546,16 +632,16 @@ $('xpdf').onclick=()=>{
  head();
  l.forEach(p=>{if(y>276){d.addPage();head()}
   const top=y-rh*.66;if(r++%2){d.setFillColor(244,246,250);d.rect(M-2,top,W-2*M+4,rh,'F')}
-  d.setFillColor(255,240,170);d.roundedRect(cx.p-32,top+.8,33,rh-1.6,1.5,1.5,'F');
+  d.setFillColor(...(live(p)?[254,205,205]:[255,240,170]));d.roundedRect(cx.p-32,top+.8,33,rh-1.6,1.5,1.5,'F');
   d.setTextColor(0);d.setFont('helvetica','normal');d.setFontSize(fs);d.text(d.splitTextToSize(p.name,cx.b-M-4)[0],M,y);d.text(p.barcode||'',cx.b,y);
   if(inc)d.text(money(p.cost),cx.c,y,{align:'right'});
-  d.setFont('helvetica','bold');d.setFontSize(fs+1);d.text(money(p.price),cx.p-1,y,{align:'right'});y+=rh});
+  d.setFont('helvetica','bold');d.setFontSize(fs+1);if(live(p))d.setTextColor(185,28,28);d.text(money(eff(p)),cx.p-1,y,{align:'right'});y+=rh});
  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setDrawColor(200);d.setLineWidth(.3);d.line(M,284,W-M,284);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(120);d.text(nm,M,289);d.text('Página '+i+' de '+n,W-M,289,{align:'right'})}
  dlf('lista-precios-'+stamp()+'.pdf',d.output('blob'));
 };
 $('xxls').onclick=()=>{
  const l=pick();if(!ok(l))return;const inc=incC();
- const rows=[['Producto','Cód. barras','IVA %'].concat(inc?['Costo','Recargo %']:[]).concat(['Precio de venta'])].concat(l.map(p=>[p.name,p.barcode||'',p.vat||0].concat(inc?[p.cost||0,p.cost>0?mk(p.cost,p.price,p.vat):'']:[]).concat([p.price])));
+ const rows=[['Producto','Cód. barras','IVA %'].concat(inc?['Costo','Recargo %']:[]).concat(['Precio de venta','Oferta hasta'])].concat(l.map(p=>[p.name,p.barcode||'',p.vat||0].concat(inc?[p.cost||0,p.cost>0?mk(p.cost,p.price,p.vat):'']:[]).concat([eff(p),live(p)?fd(p.offer.until):''])));
  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:36},{wch:16},{wch:8},{wch:12},{wch:12},{wch:14}];
  XLSX.utils.book_append_sheet(wb,ws,'Precios');
  dlf('precios-'+stamp()+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/octet-stream'}));
@@ -568,15 +654,16 @@ $('xtag').onclick=()=>{
  l.forEach((p,i)=>{const n=i%per;if(i&&n===0)d.addPage();
   const x=M+(n%z.c)*w,y=M+Math.floor(n/z.c)*h;
   d.setDrawColor(150);d.setLineWidth(.2);d.setLineDashPattern([1.5,1.5],0);d.rect(x,y,w,h);d.setLineDashPattern([],0);
-  d.setFillColor(...st.band);d.rect(x+.2,y+.2,w-.4,1.6*k,'F');
+  const lv=live(p),sb=lv?TS.o:st;d.setFillColor(...sb.band);d.rect(x+.2,y+.2,w-.4,1.6*k,'F');
   if(B.logo)logoPdf(d,x+3*k,y+2.8*k,18*k,6*k);
   d.setTextColor(15,27,45);d.setFont('helvetica','bold');d.setFontSize(11*k);
   d.text(d.splitTextToSize(p.name,w-8*k).slice(0,z.r<=2?3:2),x+w/2,y+h*.34,{align:'center',lineHeightFactor:1.05});
-  const by=y+h*.5,bh=h*.375;d.setFillColor(...st.band);d.rect(x+.2,by,w-.4,bh,'F');
-  d.setTextColor(...st.txt);d.setFontSize(26*k);d.text(money(p.price).replace('$ ','$'),x+w/2,by+bh/2+26*k*.3528*.36,{align:'center'});
+  const by=y+h*.5,bh=h*.375;d.setFillColor(...sb.band);d.rect(x+.2,by,w-.4,bh,'F');
+  d.setTextColor(...sb.txt);d.setFontSize(26*k);d.text(money(eff(p)).replace('$ ','$'),x+w/2,by+bh/2+26*k*.3528*.36,{align:'center'});
+  if(lv){d.setFontSize(6.5*k);const t='ANTES '+money(p.price).replace('$ ','$'),tx=x+w-3*k,ty=by+3.4*k;d.text(t,tx,ty,{align:'right'});d.setDrawColor(...sb.txt);d.setLineWidth(.25);d.line(tx-d.getTextWidth(t),ty-.8*k,tx,ty-.8*k)}
   d.setTextColor(110);d.setFont('helvetica','normal');d.setFontSize(7.5*Math.max(1,k*.8));
   if(p.barcode)d.text(p.barcode,x+3*k,y+h-2.5*k);
-  d.text(fecha,x+w-3*k,y+h-2.5*k,{align:'right'})});
+  d.text(lv?'Oferta hasta '+fd(p.offer.until):fecha,x+w-3*k,y+h-2.5*k,{align:'right'})});
  d.setTextColor(0);dlf('cartelitos-'+stamp()+'.pdf',d.output('blob'));
 };
 
@@ -657,6 +744,86 @@ $('iap').onclick=async()=>{
   for(let i=0;i<ops.length;i+=200){const b=writeBatch(db);ops.slice(i,i+200).forEach(f=>f(b));await b.commit()}
   await log('Importación de proveedor ('+IM.file+'): '+ch.length+' costos actualizados'+(nw.length?', '+nw.length+' productos nuevos':''));
   msg('Importación aplicada.');$('ires').classList.add('hide');$('imap').classList.add('hide');$('ifile').value='';IM=null;
+ }catch(e){fail(e)}
+};
+// ---- Ofertas con vencimiento
+function renderOf(){
+ const now=Date.now(),all=P.filter(p=>p.offer),act=all.filter(p=>p.offer.until>=now).sort((a,b)=>a.offer.until-b.offer.until),exp=all.filter(p=>p.offer.until<now);
+ $('dl').innerHTML=P.slice(0,3000).map(p=>'<option value="'+esc(p.name)+'">').join('');
+ $('ofsw').classList.toggle('hide',!sel.size);$('ofsn').textContent=sel.size;
+ const row=(p,e)=>'<div class="li" style="align-items:center"><span><b>'+esc(p.name)+'</b><br><span class="mu">Normal '+money(p.price)+' → <b>'+money(p.offer.price)+'</b> · '+(e?'venció el ':'hasta el ')+fd(p.offer.until)+'</span></span><button class="d" data-oq="'+p.id+'">Quitar</button></div>';
+ $('ofl').innerHTML=act.length?act.map(p=>row(p,0)).join(''):'<div class="mu">No hay ofertas vigentes.</div>';
+ $('ofx').classList.toggle('hide',!exp.length);$('ofle').innerHTML=exp.map(p=>row(p,1)).join('');
+}
+$('ofc').onclick=async()=>{const c=await scan();if(c)$('ofp').value=c};
+$('ofg').onclick=async()=>{
+ const ds=$('ofu').value;if(!ds){msg('Elegí hasta qué día vale la oferta.',true);return}
+ const [y,m,d]=ds.split('-').map(Number),until=new Date(y,m-1,d,23,59,59,999).getTime();
+ if(until<Date.now()){msg('Esa fecha ya pasó.',true);return}
+ const pct=num($('ofd').value),pn=num($('ofn').value),t=Date.now();
+ try{
+  if($('ofs').checked&&!$('ofsw').classList.contains('hide')){
+   if(!(pct>0&&pct<100)){msg('Para varios productos ingresá un descuento % (entre 0 y 100).',true);return}
+   const l=P.filter(p=>sel.has(p.id));
+   for(let i=0;i<l.length;i+=400){const b=writeBatch(db);l.slice(i,i+400).forEach(p=>b.update(doc(db,'products',p.id),{offer:{price:rd(p.price*(1-pct/100)),until},updatedAt:t}));await b.commit()}
+   await log('Oferta '+pct+'% en '+l.length+' productos hasta el '+fd(until));msg('Oferta creada en '+l.length+' productos.');
+  }else{
+   const v=$('ofp').value.trim(),p=P.find(x=>x.name.toLowerCase()===v.toLowerCase())||(nbc(v)&&P.find(x=>x.barcode&&nbc(x.barcode)===nbc(v)));
+   if(!p){msg('No encontré ese producto. Elegilo de la lista o escaneá el código.',true);return}
+   const price=pn>0?pn:(pct>0&&pct<100?rd(p.price*(1-pct/100)):null);
+   if(!price){msg('Ingresá un descuento % o un precio de oferta.',true);return}
+   if(price>=p.price){msg('El precio de oferta tiene que ser menor al normal ('+money(p.price)+').',true);return}
+   await updateDoc(doc(db,'products',p.id),{offer:{price,until},updatedAt:t});
+   await log('Oferta '+p.name+' a '+money(price)+' hasta el '+fd(until));msg('Oferta creada.');
+  }
+  ['ofp','ofd','ofn'].forEach(i=>$(i).value='');$('ofs').checked=false;
+ }catch(e){fail(e)}
+};
+$('t-ofe').addEventListener('click',async e=>{
+ const q=e.target.closest('[data-oq]');if(!q)return;
+ try{await updateDoc(doc(db,'products',q.dataset.oq),{offer:deleteField(),updatedAt:Date.now()})}catch(er){fail(er)}
+});
+$('ofcl').onclick=async()=>{
+ const l=P.filter(p=>p.offer&&!live(p));if(!l.length)return;
+ try{for(let i=0;i<l.length;i+=400){const b=writeBatch(db);l.slice(i,i+400).forEach(p=>b.update(doc(db,'products',p.id),{offer:deleteField(),updatedAt:Date.now()}));await b.commit()}}catch(e){fail(e)}
+};
+
+// ---- Modo mostrador
+let mosT;
+const mosFocus=()=>setTimeout(()=>$('mq').focus(),60);
+function mosFind(v){const b=nbc(v);if(b.length>=6){const p=P.find(x=>x.barcode&&nbc(x.barcode)===b);if(p)return[p]}const q=nnm(v);return q.length>=2?P.filter(p=>nnm(p.name).includes(q)).slice(0,8):[]}
+function showMos(p,hint){
+ const el=$('mres');
+ if(!p){el.className='mres';el.innerHTML='<div class="mhint">'+(hint||'Escaneá un producto o escribí su nombre para ver el precio')+'</div>';return}
+ const lv=live(p);el.className='mres'+(lv?' of':'');
+ el.innerHTML='<div class="mname">'+esc(p.name)+'</div><div class="mprice">'+money(eff(p)).replace('$ ','$')+'</div><div class="mmeta">'+(lv?'<span class="mbadge">OFERTA hasta el '+fd(p.offer.until)+'</span> · Precio normal '+money(p.price):'')+(p.barcode?(lv?' · ':'')+esc(p.barcode):'')+'</div>';
+}
+function mosLookup(enter){
+ const v=$('mq').value.trim(),l=$('mlist');l.innerHTML='';
+ if(!v){showMos(null);return}
+ const r=mosFind(v);
+ if(r.length===1){showMos(r[0]);if(enter)$('mq').select()}
+ else if(r.length>1){showMos(null,'Elegí el producto de la lista');l.innerHTML=r.map(p=>'<div class="li" data-mi="'+p.id+'"><span>'+esc(p.name)+'</span><b>'+money(eff(p))+'</b></div>').join('')}
+ else{showMos(null,'No encontré "'+esc(v)+'"');if(enter)$('mq').select()}
+}
+$('mq').addEventListener('input',()=>{clearTimeout(mosT);mosT=setTimeout(()=>mosLookup(false),180)});
+$('mq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(mosT);mosLookup(true)}});
+$('mlist').addEventListener('click',e=>{const r=e.target.closest('[data-mi]');if(!r)return;showMos(P.find(p=>p.id===r.dataset.mi));$('mlist').innerHTML='';$('mq').select();$('mq').focus()});
+$('t-mos').addEventListener('click',e=>{if(!e.target.closest('button,input,[data-mi]'))$('mq').focus()});
+document.addEventListener('keydown',e=>{if($('t-mos').classList.contains('hide')||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1)return;const t=document.activeElement&&document.activeElement.tagName;if(t!=='INPUT'&&t!=='SELECT'&&t!=='TEXTAREA')$('mq').focus()});
+$('mcam').onclick=async()=>{const c=await scan();if(c){$('mq').value=c;mosLookup(true)}};
+$('mfs').onclick=()=>{
+ const on=!document.body.classList.contains('kiosk');document.body.classList.toggle('kiosk',on);$('mfs').textContent=on?'✕ Salir de pantalla completa':'⛶ Pantalla completa';
+ if(on){document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen?.();mosFocus();
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('kiosk')){document.body.classList.remove('kiosk');$('mfs').textContent='⛶ Pantalla completa'}});
+$('avg').onclick=async()=>{
+ const nv=parseFloat($('avt').value)||0,list=$('avs').value==='sel'?P.filter(p=>sel.has(p.id)):P,rc=$('avr').checked&&can('costs');
+ if(!list.length){msg('No hay productos para modificar.',true);return}
+ if(!confirm('Asignar '+(nv?'IVA '+String(nv).replace('.',',')+'%':'"Sin IVA"')+' a '+list.length+' productos'+(rc?' y recalcular sus precios':'')+'?'))return;
+ try{
+  await bulk(list,p=>{const r={p:{vat:nv}};if(rc&&p.cost>0)r.p.price=pr(p.cost,mk(p.cost,p.price,p.vat)??G,nv);return r});
+  await log('IVA '+nv+'% asignado a '+list.length+' productos'+(rc?' (precios recalculados)':''));msg('IVA asignado a '+list.length+' productos.');
  }catch(e){fail(e)}
 };
 $('newcard').open=innerWidth>720;
